@@ -22,7 +22,7 @@ and its own commit.
    | `loadout` | `cd ~/Repos/gh/josemiguelo/loadout/all_worktrees/master && workmux add <feature> --headless` | `~/Repos/gh/josemiguelo/loadout/all_worktrees/<feature>` |
    | `loadout.wiki` | `cd ~/Repos/gh/josemiguelo/loadout.wiki/all_worktrees/master && workmux add <feature> --headless` | `~/Repos/gh/josemiguelo/loadout.wiki/all_worktrees/<feature>` |
    | `skills` | `cd ~/Repos/gh/josemiguelo/skills/all_worktrees/main && workmux add <feature> --headless` | `~/Repos/gh/josemiguelo/skills/all_worktrees/<feature>` |
-   | `loadout-hq` | `cd ~/Repos/gh/josemiguelo/loadout-hq && git worktree add -b <feature> all_worktrees/<feature> main` (no workmux here) | `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/<feature>` |
+   | `loadout-hq` | none: this session's own worktree is its part of the feature, on the session's branch | `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION` |
    | a child's repo | as the child's `AGENTS.md` says | |
 
 3. **A window for the user**: a shell in the worktree, in this session,
@@ -52,12 +52,14 @@ and its own commit.
 ## Finishing a feature
 
 When the user asks to finish a feature, do this for every feature worktree
-it has (one per repo it touched), in this order:
+it has (one per repo it touched, and this session's loadout-hq worktree),
+in this order:
 
 1. **The tmux server's folder**: run `tmux-server-cwd`. A server keeps the
    folder it started from for life, and once that folder is gone tmux
    ignores `-c` and opens every new pane there. If it prints a path inside a
-   feature worktree of the feature, or one ending in ` (deleted)`, warn the
+   feature worktree of the feature or this session's loadout-hq worktree, or
+   one ending in ` (deleted)`, warn the
    user and stop: merging removes the worktree. Only restarting the server
    fixes it, and that ends every session, so it's theirs to do. Compare real
    paths (`realpath`).
@@ -72,20 +74,32 @@ it has (one per repo it touched), in this order:
    main checkout. Never plain `chezmoi`: it reads a build of symlinks that
    only loadout commands refresh, so after a merge that deletes a file it
    stops on the dead link, and on a machine whose loadout is a child repo
-   it reads a build nothing refreshes. In `loadout-hq`: a fast-forward
-   of `main` (`git -C ~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main
-   merge --ff-only <feature>`), which this session then runs on. Not
-   merged: warn and stop.
-4. **Push** the default branch and the feature's branch. Anything unpushed:
-   warn and stop.
+   it reads a build nothing refreshes. In `loadout-hq`, when this session
+   committed to its worktree: `git -C ~/Repos/gh/josemiguelo/loadout-hq fetch
+   origin`, the session's branch rebased onto `origin/main` if `main` moved
+   since, then `main`'s worktree brought to it
+   (`git -C ~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main pull
+   --ff-only` and `merge --ff-only $LOADOUT_HQ_SESSION`). Not merged: warn
+   and stop.
+4. **Push** the default branch and the feature's branch (in `loadout-hq`,
+   the session's, when it has commits). Anything unpushed: warn and stop.
 5. **Clean up**, only once every touched worktree passed steps 1 to 4:
-   remove each worktree and its window the way the repo's `AGENTS.md` says
-   (`loadout-hq`: `git worktree remove`, then `git branch -d`).
-6. **End the session**, last, in one command: it ends this agent, so
-   nothing after it runs. In tmux: `tmux kill-session -t
-   "=$LOADOUT_HQ_SESSION"`. In Rex, whose id file goes with it:
-   `f=~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.rex-session && s=$(cat
-   "$f") && rm "$f" && rex kill "$s"`.
+   remove each feature worktree and its window the way the repo's
+   `AGENTS.md` says. Not this session's loadout-hq worktree: you run in it,
+   so it goes in step 6.
+6. **End the session**, last, in one command: it removes this session's
+   loadout-hq worktree, its branch (only when `origin/main` has every commit
+   of it) and its state files, then ends the session and this agent, so
+   nothing after it runs. In tmux:
+   ```bash
+   b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && tmux kill-session -t "=$s"
+   ```
+   In Rex, whose id is read before its file goes:
+   ```bash
+   b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && r=$(cat ~/.local/state/loadout-hq/$s.rex-session) && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && rex kill "$r"
+   ```
+   If `merge-base` says no, the branch has commits `origin/main` lacks:
+   that's step 3 or 4 unfinished, so warn and stop.
 
 If any worktree fails a step, warn the user with the full list of what's
 blocking (uncommitted, unpushed, unmerged) and remove nothing: they may

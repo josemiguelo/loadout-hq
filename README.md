@@ -6,8 +6,10 @@ agents that work on loadout and the configs it runs: `.dotfiles`,
 `loadout`, `loadout.wiki`, `skills`, and a private child repo of
 `.dotfiles` where a machine has one.
 
-`start-dotfiles-change <name>` (from `.dotfiles`) opens a tmux or Rex
-session named `<name>` with claude running here. `AGENTS.md` (loaded by
+`start-dotfiles-change <name>` (from `.dotfiles`) makes a worktree of this
+repo for the session, `all_worktrees/<name>` on a branch `<name>` from
+`origin/main`, and opens a tmux or Rex session named `<name>` with claude
+running in it. `AGENTS.md` (loaded by
 Claude Code through `CLAUDE.md`) points at each repo by its real path, so
 nothing is linked or cloned in here and the repos keep their layout under
 `~/Repos/gh/josemiguelo` and `~/.local/share/chezmoi`.

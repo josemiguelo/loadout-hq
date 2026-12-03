@@ -1,8 +1,8 @@
 # loadout-hq
 
 The home repo for agents working on loadout and the configs it runs. Every
-session starts here: `start-dotfiles-change <name>` opens it (see "The
-session"). The work itself happens in the repos below, never in their main
+session starts here, in a worktree of its own: `start-dotfiles-change
+<name>` makes it and opens the session in it (see "The session"). The work itself happens in the repos below, never in their main
 checkouts: a **feature** is one named change, and in every repo it touches
 it is a git branch of that name checked out in its own git worktree of that
 name (the **feature worktree**), where all its edits are made. This repo
@@ -26,6 +26,14 @@ after the topic it was given, and tells you which in two variables:
   session's id is in `~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.rex-session`
   (Rex's labels aren't unique).
 
+You run in **this session's own worktree of loadout-hq**,
+`~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`, on a
+branch of the session's name, made from `origin/main` (fetched first) when
+the session opened; its branch tracks nothing. It's loadout-hq's part of
+whatever this session changes: a change to loadout-hq is made right here,
+never in `all_worktrees/main`, and finishing merges and removes it (see
+`docs/worktrees.md`).
+
 `.claude/settings.json` already lets you read every repo below and edit
 their worktrees, so nothing needs adding: open what a request needs, when
 it needs it.
@@ -45,25 +53,32 @@ it's missing.
   worktrees, made by `workmux add`, are at
   `~/.local/share/chezmoi__worktrees/<feature>`.
 - **loadout** (the CLI: TypeScript compiled by bun, the engine, the home
-  screen, their tests and releases): `~/Repos/gh/josemiguelo/loadout`, bare,
-  default branch `master`, worktrees in `all_worktrees/<branch>`. Clone from
-  `git@github.com:josemiguelo/loadout.git` if missing.
-- **loadout.wiki** (loadout's user docs): `~/Repos/gh/josemiguelo/loadout.wiki`,
-  bare, default branch `master`, worktrees in `all_worktrees/<branch>`. Clone
-  from `git@github.com:josemiguelo/loadout.wiki.git` if missing. It has no
+  screen, their tests and releases):
+  `~/Repos/gh/josemiguelo/loadout/all_worktrees/master`, the default
+  branch's worktree; feature worktrees go beside it, and the bare repo is
+  two folders up. Clone from `git@github.com:josemiguelo/loadout.git` if
+  missing.
+- **loadout.wiki** (loadout's user docs):
+  `~/Repos/gh/josemiguelo/loadout.wiki/all_worktrees/master`, the default
+  branch's worktree; feature worktrees go beside it, and the bare repo is
+  two folders up. Clone from `git@github.com:josemiguelo/loadout.wiki.git`
+  if missing. It has no
   `AGENTS.md`: loadout's sets its voice (friendly, direct, concise, an
   example wherever one fits).
 - **skills** (general-purpose agent skills, linked into
   `~/.claude/skills/<name>` on every machine by `.dotfiles`' `skills-repo`
-  script): `~/Repos/gh/josemiguelo/skills`, bare, default branch `main`,
-  worktrees in `all_worktrees/<branch>`. Clone from
-  `https://github.com/josemiguelo/skills.git` if missing.
-- **loadout-hq** (this repo): `~/Repos/gh/josemiguelo/loadout-hq`, bare,
-  default branch `main`, worktrees in `all_worktrees/<branch>`; sessions run
-  in `all_worktrees/main`. A change to it is a feature like any other.
+  script): `~/Repos/gh/josemiguelo/skills/all_worktrees/main`, the default
+  branch's worktree; feature worktrees go beside it, and the bare repo is
+  two folders up. Clone from `https://github.com/josemiguelo/skills.git` if
+  missing.
+- **loadout-hq** (this repo): this session's worktree,
+  `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`;
+  `all_worktrees/main` beside it is the default branch's, which only
+  finishing moves, and the bare repo is two folders up.
 - **dotfiles-work** (a private child repo of `.dotfiles`):
-  `~/Repos/gh/josemiguelo/dotfiles-work`, bare, default branch `main`,
-  worktrees in `all_worktrees/<branch>`. Not every machine has it: if it's
+  `~/Repos/gh/josemiguelo/dotfiles-work/all_worktrees/main`, the default
+  branch's worktree; feature worktrees go beside it, and the bare repo is
+  two folders up. Not every machine has it: if it's
   missing, ask before cloning. **Its `AGENTS.md` lists the repos and
   prefixes it adds** (`work:` and others): read it when a request names one,
   or when nothing here covers it. Everything about it beyond its name lives
