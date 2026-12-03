@@ -65,8 +65,14 @@ it has (one per repo it touched), in this order:
    `AGENTS.md`. Anything still uncommitted: warn and stop.
 3. **Merge** into the default branch (`master`, or `main` for `skills` and
    `loadout-hq`) as the repo's `AGENTS.md` says. In `.dotfiles`:
-   `workmux merge --cleanup` from the worktree, then `chezmoi diff` and
-   `chezmoi apply` from the main checkout. In `loadout-hq`: a fast-forward
+   `workmux merge --cleanup` from the worktree (the main checkout's
+   uncommitted `machines/state/<machine>.json`, which loadout writes, stops
+   it: `git stash` it for the merge and pop it after, never commit it
+   unasked), then `loadout chezmoi diff` and `loadout config apply` from the
+   main checkout. Never plain `chezmoi`: it reads a build of symlinks that
+   only loadout commands refresh, so after a merge that deletes a file it
+   stops on the dead link, and on a machine whose loadout is a child repo
+   it reads a build nothing refreshes. In `loadout-hq`: a fast-forward
    of `main` (`git -C ~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main
    merge --ff-only <feature>`), which this session then runs on. Not
    merged: warn and stop.
