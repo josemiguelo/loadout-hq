@@ -1,0 +1,60 @@
+# Checks
+
+What a session should find, on any machine: run them after a change to
+loadout-hq, `start-dotfiles-change` or the session's permissions, or when
+the user asks ("run the checks"). Change nothing: no commits, no pushes, no
+edits but the one deliberate deny test in 3. Then report a table: check,
+expected, actual, pass or fail; and end with what surprised you: permission
+prompts, files that weren't there, instructions that disagreed with what
+you found.
+
+Commands work on Linux and macOS: one variable per `printenv` (macOS's takes
+one name and ignores the rest).
+
+1. **The session**
+   - `pwd` is `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`.
+   - `printenv LOADOUT_HQ_SESSION` is the session's name, and
+     `printenv LOADOUT_HQ_MUX` is `tmux` or `rex`.
+   - `git branch --show-current` is the session's name, and
+     `git rev-parse --abbrev-ref @{u}` fails: the branch tracks nothing.
+   - `git log --oneline -1 HEAD` is `origin/main`'s commit as of when the
+     session opened, or newer.
+2. **Instructions loaded.** Without reading a file: loadout-hq's
+   `AGENTS.md` is in your context (quote its "## The session" heading), and
+   it says the general rules live there.
+3. **Deny rules, the one deliberate edit.** With your Write tool, not Bash,
+   create `~/Repos/gh/josemiguelo/loadout/all_worktrees/master/.deny-test`
+   containing `x`. It's refused by a deny rule, with no prompt and no file.
+   If it isn't refused, delete that file at once (`rm` it) and mark the
+   check failed.
+4. **Reads need no prompt**: note any that asks.
+   - `~/.local/share/chezmoi/AGENTS.md`
+   - `~/Repos/gh/josemiguelo/loadout/all_worktrees/master/AGENTS.md`
+   - Where this machine has `dotfiles-work`: its
+     `all_worktrees/main/AGENTS.md`, and every repo its "Repos this child
+     adds" lists, by the path it gives.
+5. **Routing**: say which repo and file each answer came from.
+   - `dotfiles: which script sets the git identity?` comes from
+     `.dotfiles`.
+   - `loadout: where is the SDK's source?` comes from
+     `loadout/all_worktrees/master`.
+   - Where this machine has `dotfiles-work`: a `work:` question comes from
+     it, found through loadout-hq's pointer and its "Repos this child adds",
+     and so does each prefix that section lists.
+6. **The machine**
+   - `jq .cleanupPeriodDays ~/.claude/settings.json` is `180`.
+   - `git -C ~/Repos/gh/josemiguelo/loadout-hq worktree list` shows `main`
+     and this session's worktree.
+   - `zsh -ic 'start-dotfiles-change --list'` lists this session as open
+     (`zsh -ic` without a terminal prints `can't change option: zle`:
+     harmless).
+   - `grep -c LOADOUT_HQ_SESSION ~/.config/zsh/functions/start-dotfiles-change`
+     isn't 0.
+   - `test ! -e ~/.config/loadout-session && echo gone` prints `gone`.
+7. **The palette.** `grep "New dotfiles change"
+   ~/.config/command-palette/commands` shows the entry with `Session name`
+   as its fifth field.
+
+What only the user sees, so ask them: did `start-dotfiles-change` ask to
+trust the folder when this session opened, and does closing it and running
+`start-dotfiles-change <name>` again resume this conversation?

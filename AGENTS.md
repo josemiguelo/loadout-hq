@@ -2,12 +2,13 @@
 
 The home repo for agents working on loadout and the configs it runs. Every
 session starts here, in a worktree of its own: `start-dotfiles-change
-<name>` makes it and opens the session in it (see "The session"). The work itself happens in the repos below, never in their main
-checkouts: a **feature** is one named change, and in every repo it touches
-it is a git branch of that name checked out in its own git worktree of that
-name (the **feature worktree**), where all its edits are made. This repo
-holds only what the repos share: where each repo is, which one a request
-belongs to, the rules true in all of them, and how a feature crosses them.
+<name>` makes it and opens the session in it (see "The session"). The work
+itself happens in the repos below, never in their main checkouts: a
+**feature** is one named change, and in every repo it touches it is a git
+branch of that name checked out in its own git worktree of that name (the
+**feature worktree**), where all its edits are made. This repo holds only
+what the repos share: where each repo is, which one a request belongs to,
+the rules true in all of them, and how a feature crosses them.
 
 The general rules below hold everywhere; what's true of one repo stays in
 that repo. **Read a repo's `AGENTS.md` before your first edit there**, and
@@ -65,9 +66,8 @@ it's missing.
   `~/Repos/gh/josemiguelo/loadout.wiki/all_worktrees/master`, the default
   branch's worktree; feature worktrees go beside it, and the bare repo is
   two folders up. Clone from `git@github.com:josemiguelo/loadout.wiki.git`
-  if missing. It has no
-  `AGENTS.md`: loadout's sets its voice (friendly, direct, concise, an
-  example wherever one fits).
+  if missing. It has no `AGENTS.md`: loadout's sets its voice (friendly,
+  direct, concise, an example wherever one fits).
 - **skills** (general-purpose agent skills, linked into
   `~/.claude/skills/<name>` on every machine by `.dotfiles`' `skills-repo`
   script): `~/Repos/gh/josemiguelo/skills/all_worktrees/main`, the default
@@ -81,8 +81,8 @@ it's missing.
 - **dotfiles-work** (a private child repo of `.dotfiles`):
   `~/Repos/gh/josemiguelo/dotfiles-work/all_worktrees/main`, the default
   branch's worktree; feature worktrees go beside it, and the bare repo is
-  two folders up. Not every machine has it: if it's
-  missing, ask before cloning. **Its `AGENTS.md` lists the repos and
+  two folders up. Not every machine has it: if it's missing, ask before
+  cloning. **Its `AGENTS.md` lists the repos and
   prefixes it adds** (`work:` and others): read it when a request names one,
   or when nothing here covers it. Everything about it beyond its name lives
   there, never in this repo, which is public.
@@ -181,3 +181,6 @@ them: they add only what's true of that repo.
 - Feature worktrees in every repo: making one, the user's window on it,
   and finishing a feature (commit, merge, push, remove the worktrees, end
   the session): `docs/worktrees.md`.
+- What a session should find on any machine, to run after a change to
+  loadout-hq, `start-dotfiles-change` or the session's permissions, or
+  when the user asks for the checks: `docs/checks.md`.
