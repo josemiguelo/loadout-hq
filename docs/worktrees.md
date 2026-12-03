@@ -109,13 +109,22 @@ pushed in the meantime.
 ## Abandoning a session
 
 A session that won't be finished still holds its loadout-hq worktree, its
-branch and its state files, which nothing else removes. When the user asks
-to drop it:
+branch and its state files, which nothing else removes.
+
+**From a shell outside the session** (the user's, once its session is
+closed): `start-dotfiles-change --drop <name>`. It refuses while the
+session is open, and while its worktree has uncommitted changes or commits
+`origin/main` lacks, which it lists; `--drop --force <name>` drops them,
+only when the user says so. `start-dotfiles-change --list` shows every
+session's worktree, whether it's open, its commits `origin/main` lacks and
+its uncommitted changes.
+
+**From inside the session**, when the user asks this agent to drop it:
 
 1. **Its feature worktrees in the other repos** go the way each repo's
    `AGENTS.md` says for abandoning a feature (`.dotfiles`:
-   `workmux remove <feature>`). Ask before dropping anything uncommitted
-   or unpushed: list it first.
+   `workmux remove <feature>`). `--drop` never touches them. Ask before
+   dropping anything uncommitted or unpushed: list it first.
 2. **Its loadout-hq worktree and branch**, last, with finishing's step 6
    command, which also ends the session. Its `merge-base` check stops it
    when the branch has commits `origin/main` lacks: list them
@@ -124,7 +133,3 @@ to drop it:
    them, run the same command without the `git -C $b merge-base
    --is-ancestor $s origin/main &&` part. A worktree with uncommitted
    changes needs `worktree remove --force`, also only when the user says so.
-
-To see what sessions have left on this machine, from any shell:
-`git -C ~/Repos/gh/josemiguelo/loadout-hq worktree list` (every worktree
-but `main` is a session's) and `ls ~/.local/state/loadout-hq`.
