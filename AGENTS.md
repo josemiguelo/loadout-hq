@@ -1,0 +1,160 @@
+# loadout-hq
+
+The home repo for agents working on loadout and the configs it runs. Every
+session starts here: `start-dotfiles-change <name>` opens it (see "The
+session"). The work itself happens in the repos below, never in their main
+checkouts: a **feature** is one named change, and in every repo it touches
+it is a git branch of that name checked out in its own git worktree of that
+name (the **feature worktree**), where all its edits are made. This repo
+holds only what the repos share: where each repo is, which one a request
+belongs to, the rules true in all of them, and how a feature crosses them.
+
+The general rules below hold everywhere; what's true of one repo stays in
+that repo. **Read a repo's `AGENTS.md` before your first edit there**, and
+follow it for the rest of the session: it decides how its feature worktrees
+are made, how changes in them are tested and committed, and how they're
+merged. Work this way from the first message on; nobody will ask for it by
+name.
+
+## The session
+
+`start-dotfiles-change` runs you in the `agent` window of a session named
+after the topic it was given, and tells you which in two variables:
+
+- `$LOADOUT_HQ_SESSION`: the session's name.
+- `$LOADOUT_HQ_MUX`: `tmux` or `rex`. In Rex a window is a tab, and the
+  session's id is in `~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.rex-session`
+  (Rex's labels aren't unique).
+
+`.claude/settings.json` already lets you read every repo below and edit
+their worktrees, so nothing needs adding: open what a request needs, when
+it needs it.
+
+## The repos
+
+One entry per repo: what it is, where it lives, where to clone it from if
+it's missing.
+
+- **.dotfiles** (the public config repo: a folder per tool in `loadouts/`,
+  the TypeScript manifests, `machines/`, the committed `loadout.lock.json`):
+  `~/.local/share/chezmoi`, chezmoi's source folder, which is this repo's
+  only clone: there is none under `~/Repos/gh`, and `.dotfiles` everywhere
+  in this home means this folder. A plain clone whose main checkout stays on
+  `master` and is what this machine applies. Clone from
+  `https://github.com/josemiguelo/.dotfiles.git` if missing. Its feature
+  worktrees, made by `workmux add`, are at
+  `~/.local/share/chezmoi__worktrees/<feature>`.
+- **loadout** (the CLI: TypeScript compiled by bun, the engine, the home
+  screen, their tests and releases): `~/Repos/gh/josemiguelo/loadout`, bare,
+  default branch `master`, worktrees in `all_worktrees/<branch>`. Clone from
+  `git@github.com:josemiguelo/loadout.git` if missing.
+- **loadout.wiki** (loadout's user docs): `~/Repos/gh/josemiguelo/loadout.wiki`,
+  bare, default branch `master`, worktrees in `all_worktrees/<branch>`. Clone
+  from `git@github.com:josemiguelo/loadout.wiki.git` if missing. It has no
+  `AGENTS.md`: loadout's sets its voice (friendly, direct, concise, an
+  example wherever one fits).
+- **skills** (general-purpose agent skills, linked into
+  `~/.claude/skills/<name>` on every machine by `.dotfiles`' `skills-repo`
+  script): `~/Repos/gh/josemiguelo/skills`, bare, default branch `main`,
+  worktrees in `all_worktrees/<branch>`. Clone from
+  `https://github.com/josemiguelo/skills.git` if missing.
+- **loadout-hq** (this repo): `~/Repos/gh/josemiguelo/loadout-hq`, bare,
+  default branch `main`, worktrees in `all_worktrees/<branch>`; sessions run
+  in `all_worktrees/main`. A change to it is a feature like any other.
+- **dotfiles-work** (a private child repo of `.dotfiles`):
+  `~/Repos/gh/josemiguelo/dotfiles-work`, bare, default branch `main`,
+  worktrees in `all_worktrees/<branch>`. Not every machine has it: if it's
+  missing, ask before cloning. **Its `AGENTS.md` lists the repos and
+  prefixes it adds** (`work:` and others): read it when a request names one,
+  or when nothing here covers it. Everything about it beyond its name lives
+  there, never in this repo, which is public.
+
+Read-only, on Omarchy machines:
+
+- **Omarchy upstream** (Omarchy's source: release diffs, migrations, shell
+  QML): `~/Repos/gh/omacom/omarchy`, plain https clone of
+  `https://github.com/basecamp/omarchy.git`, default branch `quattro`,
+  releases tagged `vX.Y.Z`. Read it after `git fetch --tags origin`, with
+  `git show <tag>:<path>`, never by checking tags out. Never make a
+  temporary clone; if it's missing, clone it there.
+
+Every other repo under `~/Repos/gh/josemiguelo` is outside this home: leave
+it alone unless the user names it or a child's `AGENTS.md` lists it.
+
+## Where a request goes
+
+| The request is about… | Repo |
+|---|---|
+| a new or changed loadout any machine could use: a program, a script, a dotfile, a machine, a profile, `data` | `.dotfiles` |
+| what only a child repo's machine has | that child (`dotfiles-work`) |
+| the loadout app itself: engine, CLI, home screen, its tests or release | `loadout` |
+| loadout's user docs | `loadout.wiki` |
+| a general-purpose agent skill | `skills` |
+| how these agents work: this file, its docs, the session's permissions | `loadout-hq` |
+
+**A loadout change on a machine whose loadout is a child repo** goes to
+`.dotfiles`, the child, or both:
+
+- **`.dotfiles`**: what any machine could use and names nothing private: a
+  program or script declared generically, a profile, a `data` key, a hook a
+  child's file plugs into.
+- **The child**: that machine's own. Adding a program to it is an edit of
+  the child's machine file, even when the program is `.dotfiles`'.
+- **Both**: a new hook and the file that uses it, a new `data` key and the
+  machine that sets it. Two feature worktrees and two commits, `.dotfiles`
+  first: the child compiles against `.dotfiles`' main checkout, so its part
+  compiles after `.dotfiles`' part has merged.
+
+A message starting with a repo and a colon goes there, no guessing:
+`dotfiles:`, `loadout:`, `wiki:`, `skills:`, `hq:`; the rest is the task.
+`loadout:` is always the app; a new or changed loadout is `dotfiles:` or a
+child's prefix. Other prefixes are a child's: its `AGENTS.md` says where
+they go.
+
+Unsure which repo, or a request that spans two: say which repos you'd touch
+and ask first.
+
+## General rules
+
+These hold in every repo above. The repos' own `AGENTS.md` don't repeat
+them: they add only what's true of that repo.
+
+- **Git**: run `git commit` or `git push` only when the user explicitly asks
+  in that turn, never from "go" or a finished task. Commits follow the
+  existing style: short, lowercase, imperative, why over what. A push
+  pushes the current branch.
+- **Public repos**: `.dotfiles`, `loadout`, `loadout.wiki`, `skills` and
+  this one are public, and so is their history. Nothing in them names the
+  employer, its clients, their tools or private repos, a work machine or
+  its hostname, or anything of a private child repo beyond its name. No
+  secret goes into any repo.
+- **Explicit over implicit** at every design fork: no auto-detection, no
+  fallbacks, no heuristics; errors over guesses. A question ("is this ok?")
+  means assess first and propose, don't jump to code.
+- **Linux AND macOS**: everything works on both (the user runs both), the
+  TypeScript and the shell. macOS ships BSD tools: no `\|` in a BRE
+  (`sed -nE` with `|`); `cat -A`, bare `sed -i`, `timeout` and GNU
+  `readlink -f` are absent or differ; `script` takes its arguments the
+  other way round. BSD failures tend to be silent. Test on this machine and
+  reason about the other platform before claiming done.
+- **Writing style** everywhere (comments, docs, READMEs, the wiki, agent
+  files): succinct, direct, present tense, no important detail dropped.
+
+## How the repos depend on each other
+
+- A change to the loadout app often needs a `min_tool_version` bump in
+  `.dotfiles` and a wiki update: one feature, a feature worktree and a
+  commit in each of the three repos.
+- The wiki's examples link into `.dotfiles` `master`: a rename there can
+  break it.
+- A child repo's compile reads `.dotfiles`' main checkout, whose lock must
+  be current: a feature that spans both is merged in `.dotfiles` first.
+- `skills` reaches agents only through `.dotfiles`' `skills-repo` script.
+- `start-dotfiles-change`, which opens these sessions, is `.dotfiles`'
+  (`loadouts/zsh/`); what a session knows and may do is this repo's.
+
+## More, when the task needs it
+
+- Feature worktrees in every repo: making one, the user's window on it,
+  and finishing a feature (commit, merge, push, remove the worktrees, end
+  the session): `docs/worktrees.md`.
