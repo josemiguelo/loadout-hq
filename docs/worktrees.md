@@ -105,3 +105,26 @@ If any worktree fails a step, warn the user with the full list of what's
 blocking (uncommitted, unpushed, unmerged) and remove nothing: they may
 still need those worktrees to fix it. Say which repos already merged or
 pushed in the meantime.
+
+## Abandoning a session
+
+A session that won't be finished still holds its loadout-hq worktree, its
+branch and its state files, which nothing else removes. When the user asks
+to drop it:
+
+1. **Its feature worktrees in the other repos** go the way each repo's
+   `AGENTS.md` says for abandoning a feature (`.dotfiles`:
+   `workmux remove <feature>`). Ask before dropping anything uncommitted
+   or unpushed: list it first.
+2. **Its loadout-hq worktree and branch**, last, with finishing's step 6
+   command, which also ends the session. Its `merge-base` check stops it
+   when the branch has commits `origin/main` lacks: list them
+   (`git -C ~/Repos/gh/josemiguelo/loadout-hq log --oneline
+   origin/main..$LOADOUT_HQ_SESSION`), and only when the user says to drop
+   them, run the same command without the `git -C $b merge-base
+   --is-ancestor $s origin/main &&` part. A worktree with uncommitted
+   changes needs `worktree remove --force`, also only when the user says so.
+
+To see what sessions have left on this machine, from any shell:
+`git -C ~/Repos/gh/josemiguelo/loadout-hq worktree list` (every worktree
+but `main` is a session's) and `ls ~/.local/state/loadout-hq`.

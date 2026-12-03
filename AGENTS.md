@@ -35,8 +35,11 @@ never in `all_worktrees/main`, and finishing merges and removes it (see
 `docs/worktrees.md`).
 
 `.claude/settings.json` already lets you read every repo below and edit
-their worktrees, so nothing needs adding: open what a request needs, when
-it needs it.
+their feature worktrees, so nothing needs adding: open what a request
+needs, when it needs it. It denies edits in every main checkout
+(`~/.local/share/chezmoi`, each repo's `all_worktrees/main` or
+`all_worktrees/master`): a change goes through a feature worktree and is
+merged into them.
 
 ## The repos
 
@@ -164,6 +167,11 @@ them: they add only what's true of that repo.
   break it.
 - A child repo's compile reads `.dotfiles`' main checkout, whose lock must
   be current: a feature that spans both is merged in `.dotfiles` first.
+  Once a `.dotfiles` manifest change is merged, the child's lock is stale
+  and its pre-commit hook refuses the next commit: recompile the child
+  (`loadout --repo <worktree> repo compile`) and commit its lock with that
+  change. The hook also type-checks, so a new worktree of the child needs
+  `bun install` first.
 - `skills` reaches agents only through `.dotfiles`' `skills-repo` script.
 - `start-dotfiles-change`, which opens these sessions, is `.dotfiles`'
   (`loadouts/zsh/`); what a session knows and may do is this repo's.

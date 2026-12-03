@@ -21,6 +21,11 @@
       "Bash(loadout config apply:*)",
       "Bash(omarchy plugin update:*)",
       "Bash(git push:*)"
+    ],
+    "deny": [
+      "Edit(~/.local/share/chezmoi/**)",
+      "Edit(~/Repos/gh/josemiguelo/*/all_worktrees/main/**)",
+      "Edit(~/Repos/gh/josemiguelo/*/all_worktrees/master/**)"
     ]
   }
 }
