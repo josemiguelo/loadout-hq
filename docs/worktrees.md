@@ -18,7 +18,7 @@ and its own commit.
 
    | Repo | Command | Lands at |
    |---|---|---|
-   | `.dotfiles` | `cd ~/.local/share/chezmoi && workmux add <feature> --headless` | `~/.local/share/chezmoi__worktrees/<feature>` |
+   | `.dotfiles` | `cd ~/Repos/gh/josemiguelo/dotfiles/all_worktrees/master && workmux add <feature> --headless` | `~/Repos/gh/josemiguelo/dotfiles/all_worktrees/<feature>` |
    | `loadout` | `cd ~/Repos/gh/josemiguelo/loadout/all_worktrees/master && workmux add <feature> --headless` | `~/Repos/gh/josemiguelo/loadout/all_worktrees/<feature>` |
    | `loadout.wiki` | `cd ~/Repos/gh/josemiguelo/loadout.wiki/all_worktrees/master && workmux add <feature> --headless` | `~/Repos/gh/josemiguelo/loadout.wiki/all_worktrees/<feature>` |
    | `skills` | `cd ~/Repos/gh/josemiguelo/skills/all_worktrees/main && workmux add <feature> --headless` | `~/Repos/gh/josemiguelo/skills/all_worktrees/<feature>` |

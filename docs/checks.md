@@ -28,7 +28,7 @@ one name and ignores the rest).
    If it isn't refused, delete that file at once (`rm` it) and mark the
    check failed.
 4. **Reads need no prompt**: note any that asks.
-   - `~/.local/share/chezmoi/AGENTS.md`
+   - `~/Repos/gh/josemiguelo/dotfiles/all_worktrees/master/AGENTS.md`
    - `~/Repos/gh/josemiguelo/loadout/all_worktrees/master/AGENTS.md`
    - Where this machine has `dotfiles-work`: its
      `all_worktrees/main/AGENTS.md`, and every repo its "Repos this child

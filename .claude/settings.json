@@ -1,9 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Read(~/.local/share/chezmoi/**)",
-      "Read(~/.local/share/chezmoi__worktrees/**)",
-      "Edit(~/.local/share/chezmoi__worktrees/**)",
       "Read(~/Repos/gh/josemiguelo/**)",
       "Edit(~/Repos/gh/josemiguelo/*/all_worktrees/**)",
       "Read(~/Repos/gh/omacom/omarchy/**)",
@@ -23,7 +20,6 @@
       "Bash(git push:*)"
     ],
     "deny": [
-      "Edit(~/.local/share/chezmoi/**)",
       "Edit(~/Repos/gh/josemiguelo/*/all_worktrees/main/**)",
       "Edit(~/Repos/gh/josemiguelo/*/all_worktrees/master/**)"
     ]

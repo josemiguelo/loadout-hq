@@ -12,7 +12,7 @@ repo for the session, `all_worktrees/<name>` on a branch `<name>` from
 running in it. `AGENTS.md` (loaded by
 Claude Code through `CLAUDE.md`) points at each repo by its real path, so
 nothing is linked or cloned in here and the repos keep their layout under
-`~/Repos/gh/josemiguelo` and `~/.local/share/chezmoi`.
+`~/Repos/gh/josemiguelo`.
 
 - `AGENTS.md`: the session, the repos, where a request goes, the rules
   shared by all of them, how they depend on each other.

@@ -37,10 +37,9 @@ never in `all_worktrees/main`, and finishing merges and removes it (see
 
 `.claude/settings.json` already lets you read every repo below and edit
 their feature worktrees, so nothing needs adding: open what a request
-needs, when it needs it. It denies edits in every main checkout
-(`~/.local/share/chezmoi`, each repo's `all_worktrees/main` or
-`all_worktrees/master`): a change goes through a feature worktree and is
-merged into them.
+needs, when it needs it. It denies edits in every main checkout (each
+repo's `all_worktrees/main` or `all_worktrees/master`): a change goes
+through a feature worktree and is merged into them.
 
 ## The repos
 
@@ -49,13 +48,15 @@ it's missing.
 
 - **.dotfiles** (the public config repo: a folder per tool in `loadouts/`,
   the TypeScript manifests, `machines/`, the committed `loadout.lock.json`):
-  `~/.local/share/chezmoi`, chezmoi's source folder, which is this repo's
-  only clone: there is none under `~/Repos/gh`, and `.dotfiles` everywhere
-  in this home means this folder. A plain clone whose main checkout stays on
-  `master` and is what this machine applies. Clone from
-  `https://github.com/josemiguelo/.dotfiles.git` if missing. Its feature
-  worktrees, made by `workmux add`, are at
-  `~/.local/share/chezmoi__worktrees/<feature>`.
+  `~/Repos/gh/josemiguelo/dotfiles/all_worktrees/master`, the default
+  branch's worktree, which this machine applies (`LOADOUT_REPO`, chezmoi's
+  `sourceDir`); feature worktrees go beside it, and the bare repo is two
+  folders up. Its folder drops the leading dot: `.dotfiles` everywhere in
+  this home means this repo. Clone it with `bootstrap.sh`'s layout if
+  missing (bare, from `https://github.com/josemiguelo/.dotfiles.git`). A
+  machine still on the old plain clone in `~/.local/share/chezmoi` moves
+  with its `loadouts/chezmoi/.loadout/move-checkout.ts` (its
+  `docs/worktrees.md`).
 - **loadout** (the CLI: TypeScript compiled by bun, the engine, the home
   screen, their tests and releases):
   `~/Repos/gh/josemiguelo/loadout/all_worktrees/master`, the default
