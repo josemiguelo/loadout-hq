@@ -175,7 +175,8 @@ them: they add only what's true of that repo.
   `bun install` first.
 - `skills` reaches agents only through `.dotfiles`' `skills-repo` script.
 - `start-dotfiles-change`, which opens these sessions, is `.dotfiles`'
-  (`loadouts/zsh/`); what a session knows and may do is this repo's.
+  (`loadouts/claude/`: the command, and its mechanics in `#home-session`);
+  what a session knows and may do is this repo's.
 
 ## More, when the task needs it
 
