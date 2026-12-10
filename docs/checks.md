@@ -48,8 +48,9 @@ one name and ignores the rest).
    - `zsh -ic 'start-dotfiles-change --list'` lists this session as open
      (`zsh -ic` without a terminal prints `can't change option: zle`:
      harmless).
-   - `grep -c '"LOADOUT_HQ"' ~/.local/bin/start-dotfiles-change` isn't 0
-     (a link to `.dotfiles`' `loadouts/claude/.loadout/bin/start-dotfiles-change.ts`).
+   - `grep -c '"LOADOUT_HQ"' ~/Repos/gh/josemiguelo/dotfiles/all_worktrees/master/loadouts/claude/.loadout/bin/start-dotfiles-change.ts`
+     isn't 0, and `~/.local/bin/start-dotfiles-change` (the shim loadout
+     writes) names that file.
    - `test ! -e ~/.config/loadout-session && echo gone` prints `gone`.
 7. **The palette.** `grep "New dotfiles change"
    ~/.config/command-palette/commands` shows the entry with `Session name`
