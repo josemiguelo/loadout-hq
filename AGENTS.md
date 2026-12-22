@@ -149,7 +149,10 @@ them: they add only what's true of that repo.
   secret goes into any repo.
 - **Explicit over implicit** at every design fork: no auto-detection, no
   fallbacks, no heuristics; errors over guesses. A question ("is this ok?")
-  means assess first and propose, don't jump to code.
+  means assess first and propose, don't jump to code. One exception: which
+  multiplexer a terminal is in (tmux, Rex or Herdr) is read from the
+  terminal's own markers, in one place (`#mux`, `.dotfiles`' `lib/mux.ts`);
+  none, or two, is an error that names `LOADOUT_MUX`, which overrides.
 - **Linux AND macOS**: everything works on both (the user runs both), the
   TypeScript and the shell. macOS ships BSD tools: no `\|` in a BRE
   (`sed -nE` with `|`); `cat -A`, bare `sed -i`, `timeout` and GNU
