@@ -45,6 +45,11 @@ and its own commit.
    rex window ls -s "$s"
    rex window new -s "$s" "<prefix> <feature>" -c <worktree> --focus=false --interactive -- zsh -c 'nvim -c G; exec zsh'
    ```
+   When it's `herdr`, where a window is a tab of the session's space (it
+   refuses a name that's taken, and doesn't show the tab):
+   ```bash
+   herdr-open tab --space "$LOADOUT_HQ_SESSION" --name "<prefix> <feature>" --folder <worktree> --command 'nvim -c G; exec zsh'
+   ```
 4. **Work there**: read and edit its files by their full paths, run its
    commands with `cd <worktree> && …`. Say which worktree and window you
    used.
@@ -86,7 +91,8 @@ in this order:
 5. **Clean up**, only once every touched worktree passed steps 1 to 4:
    remove each feature worktree and its window the way the repo's
    `AGENTS.md` says. Not this session's loadout-hq worktree: you run in it,
-   so it goes in step 6.
+   so it goes in step 6. In Herdr a feature's window is a tab of the session's
+   space: it ends with the space, in step 6.
 6. **End the session**, last, in one command: it removes this session's
    loadout-hq worktree, its branch (only when `origin/main` has every commit
    of it) and its state files, then ends the session and this agent, so
@@ -97,6 +103,10 @@ in this order:
    In Rex, whose id is read before its file goes:
    ```bash
    b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && r=$(cat ~/.local/state/loadout-hq/$s.rex-session) && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && rex kill "$r"
+   ```
+   In Herdr, closing the session's space ends the agent and its tabs:
+   ```bash
+   b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && herdr-open close --label "$s"
    ```
    If `merge-base` says no, the branch has commits `origin/main` lacks:
    that's step 3 or 4 unfinished, so warn and stop.

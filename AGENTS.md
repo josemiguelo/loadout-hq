@@ -23,9 +23,10 @@ name.
 after the topic it was given, and tells you which in two variables:
 
 - `$LOADOUT_HQ_SESSION`: the session's name.
-- `$LOADOUT_HQ_MUX`: `tmux` or `rex`. In Rex a window is a tab, and the
-  session's id is in `~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.rex-session`
-  (Rex's labels aren't unique).
+- `$LOADOUT_HQ_MUX`: `tmux`, `rex` or `herdr`. In Rex and Herdr a window is a
+  tab. Rex's session id is in
+  `~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.rex-session` (Rex's labels
+  aren't unique); a Herdr session is the space named `$LOADOUT_HQ_SESSION`.
 
 You run in **this session's own worktree of loadout-hq**,
 `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`, on a

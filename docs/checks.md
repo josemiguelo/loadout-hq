@@ -14,7 +14,7 @@ one name and ignores the rest).
 1. **The session**
    - `pwd` is `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`.
    - `printenv LOADOUT_HQ_SESSION` is the session's name, and
-     `printenv LOADOUT_HQ_MUX` is `tmux` or `rex`.
+     `printenv LOADOUT_HQ_MUX` is `tmux`, `rex` or `herdr`.
    - `git branch --show-current` is the session's name, and
      `git rev-parse --abbrev-ref @{u}` fails: the branch tracks nothing.
    - `git log --oneline -1 HEAD` is `origin/main`'s commit as of when the
