@@ -96,20 +96,22 @@ in this order:
    `AGENTS.md` says. Not this session's loadout-hq worktree: you run in it,
    so it goes in step 6. In Herdr a feature's window is a tab of the session's
    space: it ends with the space, in step 6.
-6. **End the session**, last, in one command: it removes this session's
-   loadout-hq worktree, its branch (only when `origin/main` has every commit
-   of it) and its state files, then ends the session and this agent, so
-   nothing after it runs. In tmux:
+6. **End the session**, last, in one command: it leaves the worktree
+   (`cd ~`, so removing it doesn't delete the shell's cwd and break what
+   runs after — Bun in `herdr-open` fails on a deleted cwd), removes this
+   session's loadout-hq worktree, its branch (only when `origin/main` has
+   every commit of it) and its state files, then ends the session and this
+   agent, so nothing after it runs. In tmux:
    ```bash
-   b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && tmux kill-session -t "=$s"
+   cd ~ && b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && tmux kill-session -t "=$s"
    ```
    In Rex, whose id is read before its file goes:
    ```bash
-   b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && r=$(cat ~/.local/state/loadout-hq/$s.rex-session) && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && rex kill "$r"
+   cd ~ && b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && r=$(cat ~/.local/state/loadout-hq/$s.rex-session) && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && rex kill "$r"
    ```
    In Herdr, closing the session's space ends the agent and its tabs:
    ```bash
-   b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && herdr-open close --label "$s"
+   cd ~ && b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && herdr-open close --label "$s"
    ```
    If `merge-base` says no, the branch has commits `origin/main` lacks:
    that's step 3 or 4 unfinished, so warn and stop.
