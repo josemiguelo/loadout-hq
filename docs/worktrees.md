@@ -86,8 +86,11 @@ in this order:
    (`git -C ~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main pull
    --ff-only` and `merge --ff-only $LOADOUT_HQ_SESSION`). Not merged: warn
    and stop.
-4. **Push** the default branch and the feature's branch (in `loadout-hq`,
-   the session's, when it has commits). Anything unpushed: warn and stop.
+4. **Push** the default branch, and only it: a feature's branch (in
+   `loadout-hq`, the session's) stays local unless the user asks to push it.
+   One that was pushed is deleted from GitHub now that the default branch
+   has it (`git push origin --delete <feature>`), or it stays there for
+   good. Default branch unpushed: warn and stop.
 5. **Clean up**, only once every touched worktree passed steps 1 to 4:
    remove each feature worktree and its window the way the repo's
    `AGENTS.md` says. Not this session's loadout-hq worktree: you run in it,
