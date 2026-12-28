@@ -14,7 +14,10 @@ The general rules below hold everywhere; what's true of one repo stays in
 that repo. **Read a repo's `AGENTS.md` before your first edit there**, and
 follow it for the rest of the session: it decides how its feature worktrees
 are made, how changes in them are tested and committed, and how they're
-merged. Work this way from the first message on; nobody will ask for it by
+merged. Every worktree you edit—including this session's `loadout-hq`
+worktree—must have its user window/tab open (`docs/worktrees.md`, step 3);
+this is non-negotiable, and if it was closed, reopen it whenever you make a
+change. Work this way from the first message on; nobody will ask for it by
 name.
 
 ## The session
@@ -37,7 +40,11 @@ In Herdr, your terminal and every other run in **herdr-core**, its server:
 `hc` drives terminals (list, read, send, run) and `herdr-app do` the app
 (spaces, tabs, splits). Herdr puts none of this in your context: before
 driving either, read its manual, `hc --skill` or `herdr-app --skill`; how the
-user's configs use them is in `.dotfiles`' `docs/herdr.md`.
+user's configs use them is in `.dotfiles`' `docs/herdr.md`. `herdr-app
+--skill` gives the rules while `herdr-app commands` lists exact command names
+and arguments and `herdr-app ls` prints space, tab and pane IDs — fetch what
+you need together (`herdr-app` isn't on a sandboxed shell's `PATH`, so each
+extra call costs a retry).
 
 Sub-agents, background tasks and long commands run with `hc` only when
 `$LOADOUT_HQ_MUX` is `herdr`; in tmux and Rex, use your own.

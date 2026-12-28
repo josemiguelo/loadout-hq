@@ -30,8 +30,11 @@ and its own commit.
    changes; quitting nvim leaves the shell. Its name is the repo's prefix,
    a space, then the feature's name: `loadouts <feature>`,
    `loadout <feature>`, `wiki <feature>`, `skills <feature>`,
-   `hq <feature>`, or the prefix a child's `AGENTS.md` gives its repo. First
-   check the name isn't taken.
+   `hq <feature>`, or the prefix a child's `AGENTS.md` gives its repo.
+   Non-negotiable for every worktree you edit (including this session's
+   `loadout-hq` worktree, even a one-line fix): if the window/tab isn't
+   open—even if it was closed earlier—open or reopen it whenever you make a
+   change. First check the name isn't taken.
 
    When `$LOADOUT_HQ_MUX` is `tmux`:
    ```bash
@@ -96,7 +99,8 @@ in this order:
    remove each feature worktree and its window the way the repo's
    `AGENTS.md` says. Not this session's loadout-hq worktree: you run in it,
    so it goes in step 6. In Herdr a feature's window is a tab of the session's
-   space: it ends with the space, in step 6.
+   space: it ends with the space, in step 6 (to close one earlier, get its id
+   from `herdr-app ls` and run `herdr-app do tab.close --id <tab-id>`).
 6. **End the session**, last, with the literal session name `<session>`:
    ```bash
    start-dotfiles-change --finish <session>
