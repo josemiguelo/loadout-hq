@@ -35,9 +35,8 @@ and its own commit.
 
    When `$LOADOUT_HQ_MUX` is `tmux`:
    ```bash
-   tmux list-windows -t "=$LOADOUT_HQ_SESSION" -F '#W'
-   w=$(tmux new-window -d -P -F '#{window_id}' -t "=$LOADOUT_HQ_SESSION:" -n "<prefix> <feature>" -c <worktree>)
-   tmux send-keys -t "$w" 'nvim -c G' Enter
+   tmux list-windows -t =<session> -F '#W'
+   tmux new-window -d -t =<session>: -n "<prefix> <feature>" -c <worktree> 'nvim -c G; exec zsh'
    ```
    When it's `rex`, where a window is a tab:
    ```bash
@@ -80,11 +79,13 @@ in this order:
    only loadout commands refresh, so after a merge that deletes a file it
    stops on the dead link, and on a machine whose loadout is a child repo
    it reads a build nothing refreshes. In `loadout-hq`, when this session
-   committed to its worktree: `git -C ~/Repos/gh/josemiguelo/loadout-hq fetch
-   origin`, the session's branch rebased onto `origin/main` if `main` moved
-   since, then `main`'s worktree brought to it
-   (`git -C ~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main pull
-   --ff-only` and `merge --ff-only $LOADOUT_HQ_SESSION`). Not merged: warn
+   committed to its worktree: `cd ~/Repos/gh/josemiguelo/loadout-hq && git
+   fetch origin`, the session's branch rebased onto `origin/main` if `main`
+   moved since, then `main`'s worktree brought to it
+   (`cd ~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main && git pull
+   --ff-only && git merge --ff-only <session>`). Use `cd <repo> && git
+   <subcommand>` rather than `git -C <repo> <subcommand>` so commands match
+   each agent's `git <subcommand>` allow rules. Not merged: warn
    and stop.
 4. **Push** the default branch, and only it: a feature's branch (in
    `loadout-hq`, the session's) stays local unless the user asks to push it.
@@ -96,25 +97,16 @@ in this order:
    `AGENTS.md` says. Not this session's loadout-hq worktree: you run in it,
    so it goes in step 6. In Herdr a feature's window is a tab of the session's
    space: it ends with the space, in step 6.
-6. **End the session**, last, in one command: it leaves the worktree
-   (`cd ~`, so removing it doesn't delete the shell's cwd and break what
-   runs after — Bun in `herdr-open` fails on a deleted cwd), removes this
-   session's loadout-hq worktree, its branch (only when `origin/main` has
-   every commit of it) and its state files, then ends the session and this
-   agent, so nothing after it runs. In tmux:
+6. **End the session**, last, with the literal session name `<session>`:
    ```bash
-   cd ~ && b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && tmux kill-session -t "=$s"
+   start-dotfiles-change --finish <session>
    ```
-   In Rex, whose id is read before its file goes:
-   ```bash
-   cd ~ && b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && r=$(cat ~/.local/state/loadout-hq/$s.rex-session) && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && rex kill "$r"
-   ```
-   In Herdr, closing the session's space ends the agent and its tabs:
-   ```bash
-   cd ~ && b=~/Repos/gh/josemiguelo/loadout-hq s=$LOADOUT_HQ_SESSION && git -C $b merge-base --is-ancestor $s origin/main && git -C $b worktree remove $b/all_worktrees/$s && git -C $b branch -D $s && rm -f ~/.local/state/loadout-hq/$s.* && herdr-open close --label "$s"
-   ```
-   If `merge-base` says no, the branch has commits `origin/main` lacks:
-   that's step 3 or 4 unfinished, so warn and stop.
+   It refuses uncommitted changes or commits `origin/main` lacks (never
+   takes `--force`), leaves the worktree first, removes this session's
+   loadout-hq worktree, its branch and its state files, then closes only
+   this session's tmux session, Rex session or Herdr space (ending this
+   agent, so nothing after it runs). If it refuses, that's step 2, 3 or 4
+   unfinished: warn and stop.
 
 If any worktree fails a step, warn the user with the full list of what's
 blocking (uncommitted, unpushed, unmerged) and remove nothing: they may
@@ -140,11 +132,12 @@ its uncommitted changes.
    `AGENTS.md` says for abandoning a feature (`.dotfiles`:
    `workmux remove <feature>`). `--drop` never touches them. Ask before
    dropping anything uncommitted or unpushed: list it first.
-2. **Its loadout-hq worktree and branch**, last, with finishing's step 6
-   command, which also ends the session. Its `merge-base` check stops it
-   when the branch has commits `origin/main` lacks: list them
-   (`git -C ~/Repos/gh/josemiguelo/loadout-hq log --oneline
-   origin/main..$LOADOUT_HQ_SESSION`), and only when the user says to drop
-   them, run the same command without the `git -C $b merge-base
-   --is-ancestor $s origin/main &&` part. A worktree with uncommitted
-   changes needs `worktree remove --force`, also only when the user says so.
+2. **Its loadout-hq worktree and branch**, last:
+   - If the worktree is clean and `origin/main` has every commit of the
+     branch, run `start-dotfiles-change --finish <session>`.
+   - If it has commits `origin/main` lacks or uncommitted changes, list them
+     (`cd ~/Repos/gh/josemiguelo/loadout-hq && git log --oneline
+     origin/main..<session>` and `git status --short`), and only when the
+     user says to drop them, tell them to close the session and run
+     `start-dotfiles-change --drop --force <session>` (or confirm removing
+     the worktree, branch, state files and session manually).
