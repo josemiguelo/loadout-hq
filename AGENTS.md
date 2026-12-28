@@ -38,13 +38,15 @@ the line, read them (`printenv`) before anything else:
 
 In Herdr, your terminal and every other run in **herdr-core**, its server:
 `hc` drives terminals (list, read, send, run) and `herdr-app do` the app
-(spaces, tabs, splits). Herdr puts none of this in your context: before
-driving either, read its manual, `hc --skill` or `herdr-app --skill`; how the
-user's configs use them is in `.dotfiles`' `docs/herdr.md`. `herdr-app
---skill` gives the rules while `herdr-app commands` lists exact command names
-and arguments and `herdr-app ls` prints space, tab and pane IDs — fetch what
-you need together (`herdr-app` isn't on a sandboxed shell's `PATH`, so each
-extra call costs a retry).
+(spaces, tabs, splits). Global `SessionStart` hooks (`.dotfiles`'
+`herdr-agent-hooks` calling `herdr-agent-context`) load the `herdr-core`
+skill, `hc --skill` and `herdr-app --skill` into your context at startup when
+running in Herdr; read `hc --skill` or `herdr-app --skill` only if they aren't
+already in context. How the user's configs use them is in `.dotfiles`'
+`docs/herdr.md`. `herdr-app --skill` gives the rules while `herdr-app commands`
+lists exact command names and arguments and `herdr-app ls` prints space, tab
+and pane IDs — fetch what you need together (`herdr-app` isn't on a sandboxed
+shell's `PATH`, so each extra call costs a retry).
 
 Sub-agents, background tasks and long commands run with `hc` only when
 `$LOADOUT_HQ_MUX` is `herdr`; in tmux and Rex, use your own.
