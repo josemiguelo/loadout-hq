@@ -56,6 +56,16 @@ needs, when it needs it. It denies edits in every main checkout (each
 repo's `all_worktrees/main` or `all_worktrees/master`): a change goes
 through a feature worktree and is merged into them.
 
+The other agents don't read that file, so each has the same in its own rules:
+change them together. `start-dotfiles-change` gives them to the agent when the
+session opens, with `~/` and `*` written out as the folders there are then.
+
+- `agy`: `.agents/permissions.json`. Its rules on files don't stop a shell
+  command, so never write to a main checkout with one.
+- Codex: `.codex/permissions.json`, what its sandbox lets it write, shell
+  commands included, and `.codex/rules/session.rules`, the commands it runs
+  outside the sandbox without asking. Merging into a main checkout asks.
+
 ## The repos
 
 One entry per repo: what it is, where it lives, where to clone it from if

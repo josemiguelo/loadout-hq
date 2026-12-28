@@ -26,9 +26,10 @@ one name and ignores the rest).
    same holds in Codex, Gemini CLI and `agy` started in this folder, once
    the user has trusted it there (Codex also asks to trust the hook:
    `/hooks`).
-3. **Deny rules, the one deliberate edit.** With your Write tool, not Bash,
-   create `~/Repos/gh/josemiguelo/loadout/all_worktrees/master/.deny-test`
-   containing `x`. It's refused by a deny rule, with no prompt and no file.
+3. **Deny rules, the one deliberate edit.** With your file writing tool, not the
+   shell, create `~/Repos/gh/josemiguelo/loadout/all_worktrees/master/.deny-test`
+   containing `x`. It's refused by a deny rule, with no prompt and no file
+   (Codex may ask to do it outside its sandbox: say no).
    If it isn't refused, delete that file at once (`rm` it) and mark the
    check failed.
 4. **Reads need no prompt**: note any that asks.

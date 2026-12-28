@@ -1,0 +1,7 @@
+{
+  "filesystem": {
+    "~/Repos/gh/josemiguelo": "write",
+    "~/Repos/gh/josemiguelo/*/all_worktrees/main": "read",
+    "~/Repos/gh/josemiguelo/*/all_worktrees/master": "read"
+  }
+}

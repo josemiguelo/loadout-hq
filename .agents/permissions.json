@@ -1,0 +1,25 @@
+{
+  "allow": [
+    "read_file(~/Repos/gh/josemiguelo)",
+    "write_file(~/Repos/gh/josemiguelo/*/all_worktrees)",
+    "read_file(~/Repos/gh/omacom/omarchy)",
+    "read_file(~/.local/state/loadout-hq)",
+    "command(cd)",
+    "command(workmux add)",
+    "command(git worktree add)",
+    "command(tmux list-windows)",
+    "command(tmux select-window)",
+    "command(tmux new-window)",
+    "command(tmux-server-cwd)",
+    "command(rex window ls)",
+    "command(rex window new)",
+    "command(loadout chezmoi diff)",
+    "command(loadout config apply)",
+    "command(omarchy plugin update)",
+    "command(git push)"
+  ],
+  "deny": [
+    "write_file(~/Repos/gh/josemiguelo/*/all_worktrees/main)",
+    "write_file(~/Repos/gh/josemiguelo/*/all_worktrees/master)"
+  ]
+}
