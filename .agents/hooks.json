@@ -1,0 +1,10 @@
+{
+  "loadout-hq-session": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "printf '{\"injectSteps\":[{\"systemMessage\":{\"systemMessage\":\"LOADOUT_HQ_SESSION=%s LOADOUT_HQ_MUX=%s\"}}]}\\n' \"${LOADOUT_HQ_SESSION:-(unset)}\" \"${LOADOUT_HQ_MUX:-(unset)}\""
+      }
+    ]
+  }
+}

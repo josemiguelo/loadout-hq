@@ -1,4 +1,16 @@
 {
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"LOADOUT_HQ_SESSION=${LOADOUT_HQ_SESSION:-(unset)} LOADOUT_HQ_MUX=${LOADOUT_HQ_MUX:-(unset)}\""
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
     "allow": [
       "Read(~/Repos/gh/josemiguelo/**)",

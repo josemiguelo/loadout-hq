@@ -21,7 +21,11 @@ one name and ignores the rest).
      session opened, or newer.
 2. **Instructions loaded.** Without reading a file: loadout-hq's
    `AGENTS.md` is in your context (quote its "## The session" heading), and
-   it says the general rules live there.
+   it says the general rules live there. So is the `SessionStart` hook's
+   line, `LOADOUT_HQ_SESSION=… LOADOUT_HQ_MUX=…`, with 1's values. The
+   same holds in Codex, Gemini CLI and `agy` started in this folder, once
+   the user has trusted it there (Codex also asks to trust the hook:
+   `/hooks`).
 3. **Deny rules, the one deliberate edit.** With your Write tool, not Bash,
    create `~/Repos/gh/josemiguelo/loadout/all_worktrees/master/.deny-test`
    containing `x`. It's refused by a deny rule, with no prompt and no file.

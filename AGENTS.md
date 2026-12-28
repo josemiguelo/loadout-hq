@@ -20,13 +20,27 @@ name.
 ## The session
 
 `start-dotfiles-change` runs you in the `agent` window of a session named
-after the topic it was given, and tells you which in two variables:
+after the topic it was given, and tells you which in two variables. A
+`SessionStart` hook puts both in your context, one per agent, all printing
+the same line: `.claude/settings.json` (Claude Code), `.codex/hooks.json`
+(Codex), `.gemini/settings.json` (Gemini CLI, which it also tells to read
+this file) and `.agents/hooks.json` (Antigravity, `agy`). If you don't see
+the line, read them (`printenv`) before anything else:
 
 - `$LOADOUT_HQ_SESSION`: the session's name.
 - `$LOADOUT_HQ_MUX`: `tmux`, `rex` or `herdr`. In Rex and Herdr a window is a
   tab. Rex's session id is in
   `~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.rex-session` (Rex's labels
   aren't unique); a Herdr session is the space named `$LOADOUT_HQ_SESSION`.
+
+In Herdr, your terminal and every other run in **herdr-core**, its server:
+`hc` drives terminals (list, read, send, run) and `herdr-app do` the app
+(spaces, tabs, splits). Herdr puts none of this in your context: before
+driving either, read its manual, `hc --skill` or `herdr-app --skill`; how the
+user's configs use them is in `.dotfiles`' `docs/herdr.md`.
+
+Sub-agents, background tasks and long commands run with `hc` only when
+`$LOADOUT_HQ_MUX` is `herdr`; in tmux and Rex, use your own.
 
 You run in **this session's own worktree of loadout-hq**,
 `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`, on a
