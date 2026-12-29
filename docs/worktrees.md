@@ -62,7 +62,15 @@ When the user asks to finish a feature, do this for every feature worktree
 it has (one per repo it touched, and this session's loadout-hq worktree),
 in this order:
 
-1. **The tmux server's folder**: run `tmux-server-cwd`. A server keeps the
+1. **Sandbox failures (Codex and `agy`)**: before committing, merging, or
+   closing the session, review this session and tell the user which commands
+   failed because of the agent's sandbox (including first-attempt failures
+   that only succeeded after `BypassSandbox: true` or outside the sandbox),
+   with the error or missing path/rule for each; if none failed, say so
+   briefly. If any failed, wait for the user's go-ahead before continuing so
+   they can update permissions or sandbox mounts while the session is still
+   open.
+2. **The tmux server's folder**: run `tmux-server-cwd`. A server keeps the
    folder it started from for life, and once that folder is gone tmux
    ignores `-c` and opens every new pane there. If it prints a path inside a
    feature worktree of the feature or this session's loadout-hq worktree, or
@@ -70,9 +78,9 @@ in this order:
    user and stop: merging removes the worktree. Only restarting the server
    fixes it, and that ends every session, so it's theirs to do. Compare real
    paths (`realpath`).
-2. **Commit** everything in the worktree, in the repo's style and by its
+3. **Commit** everything in the worktree, in the repo's style and by its
    `AGENTS.md`. Anything still uncommitted: warn and stop.
-3. **Merge** into the default branch (`master`, or `main` for `skills` and
+4. **Merge** into the default branch (`master`, or `main` for `skills` and
    `loadout-hq`) as the repo's `AGENTS.md` says. In `.dotfiles`:
    `workmux merge --cleanup` from the worktree (the main checkout's
    uncommitted `machines/state/<machine>.json`, which loadout writes, stops
@@ -90,18 +98,18 @@ in this order:
    <subcommand>` rather than `git -C <repo> <subcommand>` so commands match
    each agent's `git <subcommand>` allow rules. Not merged: warn
    and stop.
-4. **Push** the default branch, and only it: a feature's branch (in
+5. **Push** the default branch, and only it: a feature's branch (in
    `loadout-hq`, the session's) stays local unless the user asks to push it.
    One that was pushed is deleted from GitHub now that the default branch
    has it (`git push origin --delete <feature>`), or it stays there for
    good. Default branch unpushed: warn and stop.
-5. **Clean up**, only once every touched worktree passed steps 1 to 4:
+6. **Clean up**, only once every touched worktree passed steps 2 to 5:
    remove each feature worktree and its window the way the repo's
    `AGENTS.md` says. Not this session's loadout-hq worktree: you run in it,
-   so it goes in step 6. In Herdr a feature's window is a tab of the session's
-   space: it ends with the space, in step 6 (to close one earlier, get its id
+   so it goes in step 7. In Herdr a feature's window is a tab of the session's
+   space: it ends with the space, in step 7 (to close one earlier, get its id
    from `herdr-app ls` and run `herdr-app do tab.close --id <tab-id>`).
-6. **End the session**, last, with the literal session name `<session>`:
+7. **End the session**, last, with the literal session name `<session>`:
    ```bash
    start-dotfiles-change --finish <session>
    ```
@@ -109,7 +117,7 @@ in this order:
    takes `--force`), leaves the worktree first, removes this session's
    loadout-hq worktree, its branch and its state files, then closes only
    this session's tmux session, Rex session or Herdr space (ending this
-   agent, so nothing after it runs). If it refuses, that's step 2, 3 or 4
+   agent, so nothing after it runs). If it refuses, that's step 3, 4 or 5
    unfinished: warn and stop.
 
 If any worktree fails a step, warn the user with the full list of what's
