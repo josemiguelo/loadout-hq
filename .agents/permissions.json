@@ -8,6 +8,7 @@
     "write_file(~/Repos/gh/josemiguelo/*/logs)",
     "read_file(~/Repos/gh/omacom/omarchy)",
     "read_file(~/.local/state/loadout-hq)",
+    "write_file(~/.local/state/loadout-hq)",
     "write_file(~/.local/share/loadout)",
     "read_file(~/.local/share/herdr-app)",
     "read_file(~/.config/herdr-app)",
@@ -54,7 +55,10 @@
     "command(loadout bun)",
     "command(loadout machine)",
     "command(omarchy plugin update)",
-    "command(start-dotfiles-change --finish)"
+    "command(start-dotfiles-change --finish)",
+    "command(start-dotfiles-change --handoff)",
+    "read_file(~/.local/state/home-sessions)",
+    "write_file(~/.local/state/home-sessions)"
   ],
   "ask": [
     "command(git push --force)",

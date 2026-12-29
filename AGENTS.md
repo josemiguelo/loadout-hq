@@ -84,6 +84,19 @@ session opens, with `~/` and `*` written out as the folders there are then.
   commands included, and `.codex/rules/session.rules`, the commands it runs
   outside the sandbox without asking.
 
+## Swapping agents
+
+Before swapping or when nearing a quota limit, write a private checkpoint at
+`~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.handoff.md`: objective, decisions,
+worktrees, tests and next steps. Keep secrets out. `start-dotfiles-change
+--handoff` prints its path; `--handoff --clear` removes it.
+
+From the session worktree, run `hq-agent agy`, `hq-agent claude` or
+`hq-agent codex`, or `start-dotfiles-change --swap <agent>`. Herdr's `+`
+menu has matching HQ entries. A returning agent resumes its own conversation;
+`--fresh` starts a new one. A swap points the agent to a nonempty checkpoint;
+`--no-handoff` skips it.
+
 ## The repos
 
 One entry per repo: what it is, where it lives, where to clone it from if

@@ -7,6 +7,8 @@
     "~/Repos/gh/josemiguelo/*/logs": "write",
     "~/.local/share/loadout": "write",
     "~/Repos/gh/josemiguelo/*/all_worktrees/main": "read",
-    "~/Repos/gh/josemiguelo/*/all_worktrees/master": "read"
+    "~/Repos/gh/josemiguelo/*/all_worktrees/master": "read",
+    "~/.local/state/loadout-hq": "write",
+    "~/.local/state/home-sessions": "write"
   }
 }

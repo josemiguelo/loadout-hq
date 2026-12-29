@@ -56,6 +56,18 @@ and its own commit.
    commands with `cd <worktree> && …`. Say which worktree and window you
    used.
 
+## Swapping agents
+
+Keep a private checkpoint at `~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.handoff.md`
+before swapping or when nearing a quota limit. Include the objective, decisions,
+worktrees, tests and next steps; no secrets. `start-dotfiles-change --handoff`
+prints the path and `--handoff --clear` removes it.
+
+Run `hq-agent <agy|claude|codex>` in this session's worktree, or
+`start-dotfiles-change --swap <agent>`. Herdr's `+` menu has HQ entries.
+The agent resumes its own conversation; `--fresh` starts a new one and
+`--no-handoff` skips the checkpoint prompt.
+
 ## Finishing a feature
 
 When the user asks to finish a feature, do this for every feature worktree

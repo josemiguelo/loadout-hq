@@ -41,6 +41,7 @@ prefix_rule(pattern = ["loadout", "bun"], decision = "allow")
 prefix_rule(pattern = ["loadout", "machine"], decision = "allow")
 prefix_rule(pattern = ["omarchy", "plugin", "update"], decision = "allow")
 prefix_rule(pattern = ["start-dotfiles-change", "--finish"], decision = "allow")
+prefix_rule(pattern = ["start-dotfiles-change", "--handoff"], decision = "allow")
 
 # Destructive or command-executing flags still ask.
 prefix_rule(pattern = ["git", "push", ["--force", "-f", "--force-with-lease", "--force-if-includes"]], decision = "prompt")

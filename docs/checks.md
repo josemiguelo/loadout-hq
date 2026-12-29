@@ -64,3 +64,11 @@ one name and ignores the rest).
 What only the user sees, so ask them: did `start-dotfiles-change` ask to
 trust the folder when this session opened, and does closing it and running
 `start-dotfiles-change <name>` again resume this conversation?
+
+8. **Swapping and handoff.** Check `start-dotfiles-change --handoff` prints
+   the session's private handoff path and that the session can read and write
+   it. In a disposable session, check `hq-agent <agent>`,
+   `start-dotfiles-change --swap <agent>` and Herdr's HQ menu entries start
+   the selected agent with the session variables and its permissions. Check
+   returning to an agent resumes its own conversation and `--fresh` starts one.
+   Verify a nonempty checkpoint is referenced, and `--no-handoff` skips it.

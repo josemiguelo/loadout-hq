@@ -17,6 +17,7 @@
       "Edit(~/Repos/gh/josemiguelo/*/all_worktrees/**)",
       "Read(~/Repos/gh/omacom/omarchy/**)",
       "Read(~/.local/state/loadout-hq/**)",
+      "Edit(~/.local/state/loadout-hq/**)",
       "Read(~/.config/herdr-app/**)",
       "Read(~/.config/herdr-core/**)",
       "Bash(cd:*)",
@@ -59,7 +60,11 @@
       "Bash(loadout bun:*)",
       "Bash(loadout machine:*)",
       "Bash(omarchy plugin update:*)",
-      "Bash(start-dotfiles-change --finish:*)"
+      "Bash(start-dotfiles-change --finish:*)",
+      "Bash(start-dotfiles-change --handoff)",
+      "Bash(start-dotfiles-change --handoff:*)",
+      "Read(~/.local/state/home-sessions/**)",
+      "Edit(~/.local/state/home-sessions/**)"
     ],
     "ask": [
       "Bash(git push *--force*)",
