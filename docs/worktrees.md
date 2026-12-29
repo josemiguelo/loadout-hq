@@ -48,9 +48,10 @@ and its own commit.
    rex window new -s "$s" "<prefix> <feature>" -c <worktree> --focus=false --interactive -- zsh -c 'nvim -c G; exec zsh'
    ```
    When it's `herdr`, where a window is a tab of the session's space (it
-   refuses a name that's taken, and doesn't show the tab):
+   refuses a name that's taken, doesn't show the tab, and Herdr's own outer
+   shell drops into interactive zsh when `nvim` exits):
    ```bash
-   herdr-open tab --space "$LOADOUT_HQ_SESSION" --name "<prefix> <feature>" --folder <worktree> --command 'nvim -c G; exec zsh'
+   herdr-open tab --space "$LOADOUT_HQ_SESSION" --name "<prefix> <feature>" --folder <worktree> --command 'exec nvim -c G'
    ```
 4. **Work there**: read and edit its files by their full paths, run its
    commands with `cd <worktree> && …`. Say which worktree and window you
