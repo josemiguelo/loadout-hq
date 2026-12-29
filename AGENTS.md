@@ -77,8 +77,8 @@ session opens, with `~/` and `*` written out as the folders there are then.
   first: `hc`, `herdr-app` (except `--skill` and `commands`), `herdr-open`,
   `tmux-server-cwd`, `workmux`, `git` writes/remotes in sibling repos (`add`,
   `commit`, `stash`, `merge`, `rebase`, `worktree`, `branch -d`, `fetch`,
-  `pull`, `push`), `loadout` (`repo compile`, `chezmoi diff`, `config apply`,
-  `script`, `bun`, `machine`), `npm run install-layout`, and
+  `pull`, `push`), `loadout` (`--repo`, `repo compile`, `chezmoi diff`,
+  `config apply`, `script`, `bun`, `machine`), `npm run install-layout`, and
   `start-dotfiles-change --finish`.
 - Codex: `.codex/permissions.json`, what its sandbox lets it write, shell
   commands included, and `.codex/rules/session.rules`, the commands it runs

@@ -44,6 +44,7 @@
     "command(herdr-app --skill)",
     "command(hc)",
     "command(npm run install-layout)",
+    "command(loadout --repo)",
     "command(loadout chezmoi diff)",
     "command(loadout config apply)",
     "command(loadout repo compile)",
@@ -63,7 +64,9 @@
     "command(git worktree remove --force)",
     "command(git worktree remove -f)",
     "command(workmux remove --force)",
-    "command(workmux remove -f)"
+    "command(workmux remove -f)",
+    "command(hc server stop)",
+    "command(hc server restart)"
   ],
   "deny": [
     "write_file(~/Repos/gh/josemiguelo/*/all_worktrees/main)",
