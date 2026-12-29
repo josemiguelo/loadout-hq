@@ -10,6 +10,8 @@
     "read_file(~/.local/state/loadout-hq)",
     "write_file(~/.local/share/loadout)",
     "read_file(~/.local/share/herdr-app)",
+    "read_file(~/.config/herdr-app)",
+    "read_file(~/.config/herdr-core)",
     "read_file(/home/linuxbrew/.linuxbrew)",
     "read_file(/opt/homebrew)",
     "command(cd)",

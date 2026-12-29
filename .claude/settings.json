@@ -17,6 +17,8 @@
       "Edit(~/Repos/gh/josemiguelo/*/all_worktrees/**)",
       "Read(~/Repos/gh/omacom/omarchy/**)",
       "Read(~/.local/state/loadout-hq/**)",
+      "Read(~/.config/herdr-app/**)",
+      "Read(~/.config/herdr-core/**)",
       "Bash(cd:*)",
       "Bash(workmux add:*)",
       "Bash(workmux merge:*)",
