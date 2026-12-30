@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "printf '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"LOADOUT_HQ_SESSION=%s LOADOUT_HQ_MUX=%s\"}}\\n' \"${LOADOUT_HQ_SESSION:-(unset)}\" \"${LOADOUT_HQ_MUX:-(unset)}\""
+            "command": "printf '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"LOADOUT_HQ_SESSION=%s\"}}\\n' \"${LOADOUT_HQ_SESSION:-(unset)}\""
           }
         ]
       }

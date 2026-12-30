@@ -13,8 +13,8 @@ one name and ignores the rest).
 
 1. **The session**
    - `pwd` is `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`.
-   - `printenv LOADOUT_HQ_SESSION` is the session's name, and
-     `printenv LOADOUT_HQ_MUX` is `tmux`, `rex` or `herdr`.
+   - `printenv LOADOUT_HQ_SESSION` is the session's name, and `herdr-app ls`
+     shows a space of that name.
    - `git branch --show-current` is the session's name, and
      `git rev-parse --abbrev-ref @{u}` fails: the branch tracks nothing.
    - `git log --oneline -1 HEAD` is `origin/main`'s commit as of when the
@@ -22,7 +22,7 @@ one name and ignores the rest).
 2. **Instructions loaded.** Without reading a file: loadout-hq's
    `AGENTS.md` is in your context (quote its "## The session" heading), and
    it says the general rules live there. So is the `SessionStart` hook's
-   line, `LOADOUT_HQ_SESSION=… LOADOUT_HQ_MUX=…`, with 1's values. The
+   line, `LOADOUT_HQ_SESSION=…`, with 1's value. The
    same holds in Codex, Gemini CLI and `agy` started in this folder, once
    the user has trusted it there (Codex also asks to trust the hook:
    `/hooks`).

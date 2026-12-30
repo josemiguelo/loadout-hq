@@ -22,34 +22,28 @@ name.
 
 ## The session
 
-`start-dotfiles-change` runs you in the `agent` window of a session named
-after the topic it was given, and tells you which in two variables. A
-`SessionStart` hook puts both in your context, one per agent, all printing
-the same line: `.claude/settings.json` (Claude Code), `.codex/hooks.json`
-(Codex), `.gemini/settings.json` (Gemini CLI, which it also tells to read
-this file) and `.agents/hooks.json` (Antigravity, `agy`). If you don't see
-the line, read them (`printenv`) before anything else:
+`start-dotfiles-change` runs you in the `agent` tab of a Herdr space named
+after the topic it was given: the space is the session, and its windows are
+tabs. It tells you the name in `$LOADOUT_HQ_SESSION`. A `SessionStart` hook
+puts it in your context, one per agent, all printing the same line:
+`.claude/settings.json` (Claude Code), `.codex/hooks.json` (Codex),
+`.gemini/settings.json` (Gemini CLI, which it also tells to read this file)
+and `.agents/hooks.json` (Antigravity, `agy`). If you don't see the line,
+read it (`printenv LOADOUT_HQ_SESSION`) before anything else.
 
-- `$LOADOUT_HQ_SESSION`: the session's name.
-- `$LOADOUT_HQ_MUX`: `tmux`, `rex` or `herdr`. In Rex and Herdr a window is a
-  tab. Rex's session id is in
-  `~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.rex-session` (Rex's labels
-  aren't unique); a Herdr session is the space named `$LOADOUT_HQ_SESSION`.
-
-In Herdr, your terminal and every other run in **herdr-core**, its server:
+Your terminal and every other run in **herdr-core**, Herdr's server:
 `hc` drives terminals (list, read, send, run) and `herdr-app do` the app
 (spaces, tabs, splits). Global `SessionStart` hooks (`.dotfiles`'
 `herdr-agent-hooks` calling `herdr-agent-context`) load the `herdr-core`
-skill, `hc --skill` and `herdr-app --skill` into your context at startup when
-running in Herdr; read `hc --skill` or `herdr-app --skill` only if they aren't
-already in context. How the user's configs use them is in `.dotfiles`'
+skill, `hc --skill` and `herdr-app --skill` into your context at startup;
+read `hc --skill` or `herdr-app --skill` only if they aren't already in
+context. How the user's configs use them is in `.dotfiles`'
 `docs/herdr.md`. `herdr-app --skill` gives the rules while `herdr-app commands`
 lists exact command names and arguments and `herdr-app ls` prints space, tab
 and pane IDs — fetch what you need together (`herdr-app` isn't on a sandboxed
 shell's `PATH`, so each extra call costs a retry).
 
-Sub-agents, background tasks and long commands run with `hc` only when
-`$LOADOUT_HQ_MUX` is `herdr`; in tmux and Rex, use your own.
+Sub-agents, background tasks and long commands always run with `hc`.
 
 You run in **this session's own worktree of loadout-hq**,
 `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`, on a
@@ -75,7 +69,7 @@ session opens, with `~/` and `*` written out as the folders there are then.
   pass `BypassSandbox: true` on the first attempt for these allowlisted
   host-socket, network and cross-repo commands rather than failing sandboxed
   first: `hc`, `herdr-app` (except `--skill` and `commands`), `herdr-open`,
-  `tmux-server-cwd`, `workmux`, `git` writes/remotes in sibling repos (`add`,
+  `workmux`, `git` writes/remotes in sibling repos (`add`,
   `commit`, `stash`, `merge`, `rebase`, `worktree`, `branch -d`, `fetch`,
   `pull`, `push`), `loadout` (`--repo`, `repo compile`, `chezmoi diff`,
   `config apply`, `script`, `bun`, `machine`), `npm run install-layout`, and
@@ -205,10 +199,10 @@ them: they add only what's true of that repo.
   secret goes into any repo.
 - **Explicit over implicit** at every design fork: no auto-detection, no
   fallbacks, no heuristics; errors over guesses. A question ("is this ok?")
-  means assess first and propose, don't jump to code. One exception: which
-  multiplexer a terminal is in (tmux, Rex or Herdr) is read from the
-  terminal's own markers, in one place (`#mux`, `.dotfiles`' `lib/mux.ts`);
-  none, or two, is an error that names `LOADOUT_MUX`, which overrides.
+  means assess first and propose, don't jump to code. One exception: whether a
+  terminal is Herdr's is read from its own markers, in one place (`#mux`,
+  `.dotfiles`' `lib/mux.ts`); anything else, tmux inside Herdr included, is
+  an error that names `LOADOUT_MUX`, which overrides.
 - **Linux AND macOS**: everything works on both (the user runs both), the
   TypeScript and the shell. macOS ships BSD tools: no `\|` in a BRE
   (`sed -nE` with `|`); `cat -A`, bare `sed -i`, `timeout` and GNU

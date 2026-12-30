@@ -34,22 +34,11 @@ and its own commit.
    Non-negotiable for every worktree you edit (including this session's
    `loadout-hq` worktree, even a one-line fix): if the window/tab isn't
    open—even if it was closed earlier—open or reopen it whenever you make a
-   change. First check the name isn't taken.
+   change.
 
-   When `$LOADOUT_HQ_MUX` is `tmux`:
-   ```bash
-   tmux list-windows -t =<session> -F '#W'
-   tmux new-window -d -t =<session>: -n "<prefix> <feature>" -c <worktree> 'nvim -c G; exec zsh'
-   ```
-   When it's `rex`, where a window is a tab:
-   ```bash
-   s=$(cat ~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.rex-session)
-   rex window ls -s "$s"
-   rex window new -s "$s" "<prefix> <feature>" -c <worktree> --focus=false --interactive -- zsh -c 'nvim -c G; exec zsh'
-   ```
-   When it's `herdr`, where a window is a tab of the session's space (it
-   refuses a name that's taken, doesn't show the tab, and Herdr's own outer
-   shell drops into interactive zsh when `nvim` exits):
+   A window is a tab of the session's space. `herdr-open` refuses a name
+   that's taken and doesn't show the tab; Herdr's own outer shell drops into
+   interactive zsh when `nvim` exits:
    ```bash
    herdr-open tab --space "$LOADOUT_HQ_SESSION" --name "<prefix> <feature>" --folder <worktree> --command 'exec nvim -c G'
    ```
@@ -83,17 +72,9 @@ in this order:
    briefly. If any failed, wait for the user's go-ahead before continuing so
    they can update permissions or sandbox mounts while the session is still
    open.
-2. **The tmux server's folder**: run `tmux-server-cwd`. A server keeps the
-   folder it started from for life, and once that folder is gone tmux
-   ignores `-c` and opens every new pane there. If it prints a path inside a
-   feature worktree of the feature or this session's loadout-hq worktree, or
-   one ending in ` (deleted)`, warn the
-   user and stop: merging removes the worktree. Only restarting the server
-   fixes it, and that ends every session, so it's theirs to do. Compare real
-   paths (`realpath`).
-3. **Commit** everything in the worktree, in the repo's style and by its
+2. **Commit** everything in the worktree, in the repo's style and by its
    `AGENTS.md`. Anything still uncommitted: warn and stop.
-4. **Merge** into the default branch (`master`, or `main` for `skills` and
+3. **Merge** into the default branch (`master`, or `main` for `skills` and
    `loadout-hq`) as the repo's `AGENTS.md` says. In `.dotfiles`:
    `workmux merge --cleanup` from the worktree (the main checkout's
    uncommitted `machines/state/<machine>.json`, which loadout writes, stops
@@ -111,27 +92,26 @@ in this order:
    <subcommand>` rather than `git -C <repo> <subcommand>` so commands match
    each agent's `git <subcommand>` allow rules. Not merged: warn
    and stop.
-5. **Push** the default branch, and only it: a feature's branch (in
+4. **Push** the default branch, and only it: a feature's branch (in
    `loadout-hq`, the session's) stays local unless the user asks to push it.
    One that was pushed is deleted from GitHub now that the default branch
    has it (`git push origin --delete <feature>`), or it stays there for
    good. Default branch unpushed: warn and stop.
-6. **Clean up**, only once every touched worktree passed steps 2 to 5:
+5. **Clean up**, only once every touched worktree passed steps 2 to 4:
    remove each feature worktree and its window the way the repo's
    `AGENTS.md` says. Not this session's loadout-hq worktree: you run in it,
-   so it goes in step 7. In Herdr a feature's window is a tab of the session's
-   space: it ends with the space, in step 7 (to close one earlier, get its id
+   so it goes in step 6. A feature's window is a tab of the session's
+   space: it ends with the space, in step 6 (to close one earlier, get its id
    from `herdr-app ls` and run `herdr-app do tab.close --id <tab-id>`).
-7. **End the session**, last, with the literal session name `<session>`:
+6. **End the session**, last, with the literal session name `<session>`:
    ```bash
    start-dotfiles-change --finish <session>
    ```
    It refuses uncommitted changes or commits `origin/main` lacks (never
    takes `--force`), leaves the worktree first, removes this session's
    loadout-hq worktree, its branch and its state files, then closes only
-   this session's tmux session, Rex session or Herdr space (ending this
-   agent, so nothing after it runs). If it refuses, that's step 3, 4 or 5
-   unfinished: warn and stop.
+   this session's Herdr space (ending this agent, so nothing after it
+   runs). If it refuses, that's step 2, 3 or 4 unfinished: warn and stop.
 
 If any worktree fails a step, warn the user with the full list of what's
 blocking (uncommitted, unpushed, unmerged) and remove nothing: they may
