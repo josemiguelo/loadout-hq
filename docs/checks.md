@@ -57,9 +57,17 @@ one name and ignores the rest).
      isn't 0, and `~/.local/bin/start-dotfiles-change` (the shim loadout
      writes) names that file.
    - `test ! -e ~/.config/loadout-session && echo gone` prints `gone`.
-7. **The palette.** `grep "New dotfiles change"
-   ~/.config/command-palette/commands` shows the entry with `Session name`
-   as its fifth field.
+7. **The palette.**
+   `herdr-commands list | jq '.[] | select(.name == "New dotfiles change")'`
+   shows:
+   - `command` is `start-dotfiles-change` and `mode` is `steps`.
+   - `prompts` are `Session name` (`ask`), then `Agent` (`choose`) from
+     `agy`, `claude`, `codex`, with `skipIf` `["--agent-of", "$name"]`.
+   - `args` is `[{"flag": "-a", "value": "$agent"}, "--", "$name"]`.
+
+   `start-dotfiles-change --agent-of "$LOADOUT_HQ_SESSION"` prints this
+   session's agent and exits 0; with a name no session has, it prints nothing
+   and exits 1.
 
 What only the user sees, so ask them: did `start-dotfiles-change` ask to
 trust the folder when this session opened, and does closing it and running
