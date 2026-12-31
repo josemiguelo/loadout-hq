@@ -25,6 +25,7 @@ and its own commit.
    | `loadout.wiki` | `bench session add-repo loadout-wiki` | `~/Repos/gh/josemiguelo/loadout.wiki/all_worktrees/<topic>` | `wiki` |
    | `skills` | `bench session add-repo skills` | `~/Repos/gh/josemiguelo/skills/all_worktrees/<topic>` | `skills` |
    | `bench` | `bench session add-repo bench` | `~/Repos/gh/josemiguelo/bench/all_worktrees/<topic>` | `bench` |
+   | `herdr-omarchy` | `bench session add-repo herdr-omarchy` | `~/Repos/gh/josemiguelo/herdr-omarchy/all_worktrees/<topic>` | `herdr` |
    | `loadout-hq` | `bench session add-repo --self`, only once you edit it | `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/<topic>` | `hq` |
    | a child's repo | as the child's `AGENTS.md` says | | |
 
@@ -83,7 +84,7 @@ repo, and run it last, when all it has left is to clean up.
 2. **Commit** everything in the worktree, in the repo's style and by its
    `AGENTS.md`. Anything still uncommitted: warn and stop.
 3. **Merge** into the default branch (`master`, or `main` for `skills`,
-   `bench` and `loadout-hq`), as the repo's `AGENTS.md` says where it does:
+   `bench`, `herdr-omarchy` and `loadout-hq`), as the repo's `AGENTS.md` says where it does:
    ```bash
    cd <main checkout> && git pull --ff-only
    bench wt merge <topic> --repo <member>
@@ -99,7 +100,8 @@ repo, and run it last, when all it has left is to clean up.
    main checkout, never plain `chezmoi`: it reads a build of symlinks that
    only loadout commands refresh, so after a merge that deletes a file it
    stops on the dead link, and on a machine whose loadout is a child repo
-   it reads a build nothing refreshes. Not merged: warn and stop.
+   it reads a build nothing refreshes. In `herdr-omarchy`, `npm run
+   install-layout` from the main checkout. Not merged: warn and stop.
 4. **Push** the default branch, and only it, from its main checkout: a
    feature's branch stays local unless the user asks to push it. One that was
    pushed is deleted from GitHub now that the default branch has it (`git

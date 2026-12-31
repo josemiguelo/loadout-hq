@@ -3,8 +3,8 @@
 A home repo (Matt Pocock's
 [Home Repo pattern](https://aihero.dev/the-home-repo-pattern)) for the
 agents that work on loadout and the configs it runs: `.dotfiles`,
-`loadout`, `loadout.wiki`, `skills`, `bench`, and a private child repo of
-`.dotfiles` where a machine has one.
+`loadout`, `loadout.wiki`, `skills`, `bench`, `herdr-omarchy`, and a private
+child repo of `.dotfiles` where a machine has one.
 
 `bench session open <topic> --home loadout-hq` (`sdc <topic>`) opens a Herdr
 space named `loadout-hq/<topic>` on this repo's main checkout, with `agy`

@@ -135,6 +135,13 @@ it's missing.
   `~/Repos/gh/josemiguelo/bench/all_worktrees/main`, the default branch's
   worktree; feature worktrees go beside it, and the bare repo is two folders
   up. `.dotfiles`' `bench-install` script clones and builds it.
+- **herdr-omarchy** (Herdr's `omarchy` layout, its mods, themes and keys; a
+  personal version of `shafiqimtiaz/herdr-omarchy`, the remote `upstream`,
+  which is never pushed to):
+  `~/Repos/gh/josemiguelo/herdr-omarchy/all_worktrees/main`, the default
+  branch's worktree; feature worktrees go beside it, and the bare repo is two
+  folders up. `.dotfiles`' `herdr-omarchy-layout` script clones and installs
+  it.
 - **loadout-hq** (this repo):
   `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main`, the default
   branch's worktree, which every session reads and only finishing moves;
@@ -171,6 +178,7 @@ it alone unless the user names it or a child's `AGENTS.md` lists it.
 | loadout's user docs | `loadout.wiki` |
 | a general-purpose agent skill | `skills` |
 | the bench app itself: worktrees, spaces, sessions, launching agents | `bench` |
+| Herdr's look and mods: the `omarchy` layout, bar, switcher, themes, the keys they ship | `herdr-omarchy` |
 | how these agents work: this file, its docs, the session's permissions | `loadout-hq` |
 
 **A loadout change on a machine whose loadout is a child repo** goes to
@@ -187,9 +195,10 @@ it alone unless the user names it or a child's `AGENTS.md` lists it.
   compiles after `.dotfiles`' part has merged.
 
 A message starting with a repo and a colon goes there, no guessing:
-`dotfiles:`, `loadout:`, `wiki:`, `skills:`, `bench:`, `hq:`; the rest is the task.
+`dotfiles:`, `loadout:`, `wiki:`, `skills:`, `bench:`, `herdr:`, `hq:`; the rest is the task.
 `loadout:` is always the app; a new or changed loadout is `dotfiles:` or a
-child's prefix. Other prefixes are a child's: its `AGENTS.md` says where
+child's prefix. `herdr:` is always `herdr-omarchy`; Herdr's settings, scripts
+and palette are `dotfiles:` (`loadouts/herdr/`). Other prefixes are a child's: its `AGENTS.md` says where
 they go.
 
 Unsure which repo, or a request that spans two: say which repos you'd touch
@@ -204,8 +213,8 @@ them: they add only what's true of that repo.
   in that turn, never from "go" or a finished task. Commits follow the
   existing style: short, lowercase, imperative, why over what. A push
   pushes the current branch.
-- **Public repos**: `.dotfiles`, `loadout`, `loadout.wiki`, `skills` and
-  this one are public, and so is their history. Nothing in them names the
+- **Public repos**: `.dotfiles`, `loadout`, `loadout.wiki`, `skills`, `bench`,
+  `herdr-omarchy` and this one are public, and so is their history. Nothing in them names the
   employer, its clients, their tools or private repos, a work machine or
   its hostname, or anything of a private child repo beyond its name. No
   secret goes into any repo.
@@ -240,6 +249,9 @@ them: they add only what's true of that repo.
   palette's launchers and the `+` menu's entries are `.dotfiles`'
   (`loadouts/bench/`, `loadouts/herdr/`). What a session knows and may do is
   this repo's: `.bench.toml` (members, permissions, layout) and these docs.
+- `herdr-omarchy` reaches Herdr by copy: `npm run install-layout` from the
+  checkout that has the change. `.dotfiles` (`loadouts/herdr/`) clones it, sets
+  Herdr's settings and adds this machine's keys on top.
 
 ## More, when the task needs it
 

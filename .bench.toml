@@ -22,6 +22,10 @@ protected_refs = ["main"]
 path = "~/Repos/gh/josemiguelo/bench"
 protected_refs = ["main"]
 
+[home.members.herdr-omarchy]
+path = "~/Repos/gh/josemiguelo/herdr-omarchy"
+protected_refs = ["main"]
+
 [home.permissions]
 read = [
   "~/Repos/gh/josemiguelo",
