@@ -49,7 +49,6 @@ allow_commands = [
   "git worktree add",
   "git worktree remove",
   "git branch -d",
-  "herdr-open tab",
   "herdr-app ls",
   "herdr-app status",
   "herdr-app check",

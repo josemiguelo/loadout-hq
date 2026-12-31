@@ -1,9 +1,9 @@
 # loadout-hq
 
 The home repo for agents working on loadout and the configs it runs. Every
-session starts here, in a worktree of its own: `start-dotfiles-change
-<name>` makes it and opens the session in it (see "The session"). The work
-itself happens in the repos below, never in their main checkouts: a
+session starts here, in this repo's main checkout, which it only reads:
+`bench session open <topic> --home loadout-hq` opens it (see "The session").
+The work itself happens in the repos below, never in their main checkouts: a
 **feature** is one named change, and in every repo it touches it is a git
 branch of that name checked out in its own git worktree of that name (the
 **feature worktree**), where all its edits are made. This repo holds only
@@ -14,22 +14,37 @@ The general rules below hold everywhere; what's true of one repo stays in
 that repo. **Read a repo's `AGENTS.md` before your first edit there**, and
 follow it for the rest of the session: it decides how its feature worktrees
 are made, how changes in them are tested and committed, and how they're
-merged. Every worktree you edit—including this session's `loadout-hq`
-worktree—must have its user window/tab open (`docs/worktrees.md`, step 3);
-this is non-negotiable, and if it was closed, reopen it whenever you make a
+merged. Every worktree you edit—including the session's `loadout-hq`
+worktree, when it has one—must have its user window/tab open
+(`docs/worktrees.md`, step 3); this is non-negotiable, and if it was closed, reopen it whenever you make a
 change. Work this way from the first message on; nobody will ask for it by
 name.
 
 ## The session
 
-`start-dotfiles-change` runs you in the `agent` tab of a Herdr space named
-after the topic it was given: the space is the session, and its windows are
-tabs. It tells you the name in `$LOADOUT_HQ_SESSION`. A `SessionStart` hook
-puts it in your context, one per agent, all printing the same line:
-`.claude/settings.json` (Claude Code), `.codex/hooks.json` (Codex),
-`.gemini/settings.json` (Gemini CLI, which it also tells to read this file)
-and `.agents/hooks.json` (Antigravity, `agy`). If you don't see the line,
-read it (`printenv LOADOUT_HQ_SESSION`) before anything else.
+A session is one topic in this home, `loadout-hq/<topic>`, and
+[bench](https://github.com/josemiguelo/bench) keeps track of it: its Herdr
+space (of the same name, its windows are tabs), its agent's conversation and
+its worktrees. It opens with `bench session open <topic> --home loadout-hq`,
+`sdc <topic>` in the shell, or "New dotfiles change" in Herdr's palette;
+opening it again shows its space, or makes it anew with its agent back in its
+conversation.
+
+`bench session inspect` says which session you're in, its agent and its
+worktrees; `bench session list` lists them all. An agent bench launched has
+`$BENCH_SESSION_ID` (`loadout-hq/<topic>`), `$BENCH_HOME`, `$BENCH_TOPIC` and
+`$BENCH_RUN_ID`. Without them bench goes by the Herdr space your terminal is
+in; it never guesses from the folder or branch.
+
+You start in **the home's main checkout**,
+`~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main`, which every session reads and none edits: never write or commit there. Each
+repo you change, this one too, gets a feature worktree of the topic's name,
+which the session keeps track of (`docs/worktrees.md`):
+
+- a repo below: `bench session add-repo <member>`
+- this repo: `bench session add-repo --self`, before the first edit of its
+  docs or permissions
+- a worktree that exists already: the same with `--adopt`
 
 Your terminal and every other run in **herdr-core**, Herdr's server:
 `hc` drives terminals (list, read, send, run) and `herdr-app do` the app
@@ -45,51 +60,43 @@ shell's `PATH`, so each extra call costs a retry).
 
 Sub-agents, background tasks and long commands always run with `hc`.
 
-You run in **this session's own worktree of loadout-hq**,
-`~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`, on a
-branch of the session's name, made from `origin/main` (fetched first) when
-the session opened; its branch tracks nothing. It's loadout-hq's part of
-whatever this session changes: a change to loadout-hq is made right here,
-never in `all_worktrees/main`, and finishing merges and removes it (see
-`docs/worktrees.md`).
+**Permissions** come from bench each time it launches an agent: no writes in
+this home's main checkout or in a member's protected branches, writes in the
+topic's worktrees, plus `[home.permissions]` in `.bench.toml`. `bench agent
+permissions` shows what the session's agent gets. An agent keeps the rules it
+started with: after a change, open or swap again.
 
-`.claude/settings.json` already lets you read every repo below and edit
-their feature worktrees, so nothing needs adding: open what a request
-needs, when it needs it. It denies edits in every main checkout (each
-repo's `all_worktrees/main` or `all_worktrees/master`): a change goes
-through a feature worktree and is merged into them.
+- **Claude Code and `agy`** get the paths and the commands. When `agy`'s
+  terminal sandbox is enabled, pass `BypassSandbox: true` on the first attempt
+  for the allowed commands that need a host socket, the network or another
+  repo, rather than failing sandboxed first: `bench`, `hc`, `herdr-app`
+  (except `--skill` and `commands`), `git` writes/remotes in sibling repos
+  (`add`, `commit`, `stash`, `merge`, `rebase`, `worktree`, `branch -d`,
+  `fetch`, `pull`, `push`), `loadout` (`--repo`,
+  `repo compile`, `chezmoi diff`, `config apply`, `script`, `bun`,
+  `machine`), `npm run install-layout`.
+- **Codex** gets the paths, for its sandbox, shell commands included. bench
+  can't give it commands: the ones it runs outside the sandbox without asking
+  are in `.codex/rules/session.rules`, which doesn't list `bench` yet, so it
+  asks.
 
-The other agents don't read that file, so each has the same in its own rules:
-change them together. `start-dotfiles-change` gives them to the agent when the
-session opens, with `~/` and `*` written out as the folders there are then.
-
-- `agy`: `.agents/permissions.json`, both what its sandbox lets it read and
-  write (keeping `main` and `master` read-only) and the commands it runs
-  outside the sandbox without asking. When `agy`'s terminal sandbox is enabled,
-  pass `BypassSandbox: true` on the first attempt for these allowlisted
-  host-socket, network and cross-repo commands rather than failing sandboxed
-  first: `hc`, `herdr-app` (except `--skill` and `commands`), `herdr-open`,
-  `workmux`, `git` writes/remotes in sibling repos (`add`,
-  `commit`, `stash`, `merge`, `rebase`, `worktree`, `branch -d`, `fetch`,
-  `pull`, `push`), `loadout` (`--repo`, `repo compile`, `chezmoi diff`,
-  `config apply`, `script`, `bun`, `machine`), `npm run install-layout`, and
-  `start-dotfiles-change --finish`.
-- Codex: `.codex/permissions.json`, what its sandbox lets it write, shell
-  commands included, and `.codex/rules/session.rules`, the commands it runs
-  outside the sandbox without asking.
+The permission files from before bench stay while it's being tried out:
+`.claude/settings.json` still applies to Claude Code on top of bench's rules;
+nothing reads `.agents/permissions.json` and `.codex/permissions.json`. A new
+rule goes in `.bench.toml`. The `SessionStart` hooks of that time still print
+`LOADOUT_HQ_SESSION=(unset)`: ignore it.
 
 ## Swapping agents
 
 Before swapping or when nearing a quota limit, write a private checkpoint at
-`~/.local/state/loadout-hq/$LOADOUT_HQ_SESSION.handoff.md`: objective, decisions,
-worktrees, tests and next steps. Keep secrets out. `start-dotfiles-change
---handoff` prints its path; `--handoff --clear` removes it.
+the path `bench session handoff --path` prints: objective, decisions,
+worktrees, tests and next steps. Keep secrets out. `bench session handoff`
+says whether there is one, `bench session handoff --clear` removes it.
 
-From the session worktree, run `hq-agent agy`, `hq-agent claude` or
-`hq-agent codex`, or `start-dotfiles-change --swap <agent>`. Herdr's `+`
-menu has matching HQ entries. A returning agent resumes its own conversation;
-`--fresh` starts a new one. A swap points the agent to a nonempty checkpoint;
-`--no-handoff` skips it.
+Quit the agent, then run `bench agent swap <agy|claude|codex>` in a shell of
+the session's space, or pick an HQ entry of Herdr's `+` menu. A returning
+agent resumes its own conversation; `--fresh` starts a new one. A swap points
+the agent to a nonempty checkpoint; `--no-handoff` skips it.
 
 ## The repos
 
@@ -125,10 +132,16 @@ it's missing.
   branch's worktree; feature worktrees go beside it, and the bare repo is
   two folders up. Clone from `https://github.com/josemiguelo/skills.git` if
   missing.
-- **loadout-hq** (this repo): this session's worktree,
-  `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/$LOADOUT_HQ_SESSION`;
-  `all_worktrees/main` beside it is the default branch's, which only
-  finishing moves, and the bare repo is two folders up.
+- **bench** (the CLI for worktrees, Herdr spaces and these sessions:
+  TypeScript compiled by bun, its docs in `docs/`):
+  `~/Repos/gh/josemiguelo/bench/all_worktrees/main`, the default branch's
+  worktree; feature worktrees go beside it, and the bare repo is two folders
+  up. `.dotfiles`' `bench-install` script clones and builds it.
+- **loadout-hq** (this repo):
+  `~/Repos/gh/josemiguelo/loadout-hq/all_worktrees/main`, the default
+  branch's worktree, which every session reads and only finishing moves;
+  a session's own (`bench session add-repo --self`) goes beside it, and the
+  bare repo is two folders up.
 - **dotfiles-work** (a private child repo of `.dotfiles`):
   `~/Repos/gh/josemiguelo/dotfiles-work/all_worktrees/main`, the default
   branch's worktree; feature worktrees go beside it, and the bare repo is
@@ -159,6 +172,7 @@ it alone unless the user names it or a child's `AGENTS.md` lists it.
 | the loadout app itself: engine, CLI, home screen, its tests or release | `loadout` |
 | loadout's user docs | `loadout.wiki` |
 | a general-purpose agent skill | `skills` |
+| the bench app itself: worktrees, spaces, sessions, launching agents | `bench` |
 | how these agents work: this file, its docs, the session's permissions | `loadout-hq` |
 
 **A loadout change on a machine whose loadout is a child repo** goes to
@@ -175,7 +189,7 @@ it alone unless the user names it or a child's `AGENTS.md` lists it.
   compiles after `.dotfiles`' part has merged.
 
 A message starting with a repo and a colon goes there, no guessing:
-`dotfiles:`, `loadout:`, `wiki:`, `skills:`, `hq:`; the rest is the task.
+`dotfiles:`, `loadout:`, `wiki:`, `skills:`, `bench:`, `hq:`; the rest is the task.
 `loadout:` is always the app; a new or changed loadout is `dotfiles:` or a
 child's prefix. Other prefixes are a child's: its `AGENTS.md` says where
 they go.
@@ -224,9 +238,10 @@ them: they add only what's true of that repo.
   change. The hook also type-checks, so a new worktree of the child needs
   `bun install` first.
 - `skills` reaches agents only through `.dotfiles`' `skills-repo` script.
-- `start-dotfiles-change`, which opens these sessions, is `.dotfiles`'
-  (`loadouts/claude/`: the command, and its mechanics in `#home-session`);
-  what a session knows and may do is this repo's.
+- `bench`, which opens these sessions, is a repo of its own; its config, the
+  palette's launchers and the `+` menu's entries are `.dotfiles`'
+  (`loadouts/bench/`, `loadouts/herdr/`). What a session knows and may do is
+  this repo's: `.bench.toml` (members, permissions, layout) and these docs.
 
 ## More, when the task needs it
 
@@ -234,5 +249,5 @@ them: they add only what's true of that repo.
   and finishing a feature (commit, merge, push, remove the worktrees, end
   the session): `docs/worktrees.md`.
 - What a session should find on any machine, to run after a change to
-  loadout-hq, `start-dotfiles-change` or the session's permissions, or
+  loadout-hq, bench or the session's permissions, or
   when the user asks for the checks: `docs/checks.md`.
