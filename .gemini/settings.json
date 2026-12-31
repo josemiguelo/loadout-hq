@@ -3,17 +3,5 @@
     "fileName": [
       "AGENTS.md"
     ]
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "printf '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"LOADOUT_HQ_SESSION=%s\"}}\\n' \"${LOADOUT_HQ_SESSION:-(unset)}\""
-          }
-        ]
-      }
-    ]
   }
 }

@@ -19,9 +19,9 @@ nothing is linked or cloned in here and the repos keep their layout under
   on each, finishing a feature.
 - `.bench.toml`: the home's members, what a session's agent may read, edit and
   run without asking, and the session's layout.
-- `.claude/settings.json`, `.agents/permissions.json` (`agy`),
-  `.codex/permissions.json` and `.codex/rules/` (Codex): the permissions from
-  before bench, kept while it's being tried out (`AGENTS.md`, "The session").
+- `.codex/rules/session.rules`: the commands Codex runs without asking, which
+  bench can't pass to it.
+- `.claude/settings.json`: Claude Code's rules, with or without bench.
 
 This repo is public. A private child repo appears here by name only; the
 repos and prefixes it adds are in its own `AGENTS.md`.

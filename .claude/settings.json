@@ -1,29 +1,12 @@
 {
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "echo \"LOADOUT_HQ_SESSION=${LOADOUT_HQ_SESSION:-(unset)}\""
-          }
-        ]
-      }
-    ]
-  },
   "permissions": {
     "allow": [
       "Read(~/Repos/gh/josemiguelo/**)",
       "Edit(~/Repos/gh/josemiguelo/*/all_worktrees/**)",
       "Read(~/Repos/gh/omacom/omarchy/**)",
-      "Read(~/.local/state/loadout-hq/**)",
-      "Edit(~/.local/state/loadout-hq/**)",
       "Read(~/.config/herdr-app/**)",
       "Read(~/.config/herdr-core/**)",
       "Bash(cd:*)",
-      "Bash(workmux add:*)",
-      "Bash(workmux merge:*)",
-      "Bash(workmux remove:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git fetch:*)",
@@ -35,7 +18,6 @@
       "Bash(git worktree add:*)",
       "Bash(git worktree remove:*)",
       "Bash(git branch -d:*)",
-      "Bash(herdr-open tab:*)",
       "Bash(herdr-app ls:*)",
       "Bash(herdr-app status:*)",
       "Bash(herdr-app check:*)",
@@ -52,12 +34,7 @@
       "Bash(loadout script:*)",
       "Bash(loadout bun:*)",
       "Bash(loadout machine:*)",
-      "Bash(omarchy plugin update:*)",
-      "Bash(start-dotfiles-change --finish:*)",
-      "Bash(start-dotfiles-change --handoff)",
-      "Bash(start-dotfiles-change --handoff:*)",
-      "Read(~/.local/state/home-sessions/**)",
-      "Edit(~/.local/state/home-sessions/**)"
+      "Bash(omarchy plugin update:*)"
     ],
     "ask": [
       "Bash(git push *--force*)",
@@ -71,10 +48,6 @@
       "Bash(git worktree remove -f*)",
       "Bash(git worktree remove * -f)",
       "Bash(git worktree remove * -f *)",
-      "Bash(workmux remove *--force*)",
-      "Bash(workmux remove -f*)",
-      "Bash(workmux remove * -f)",
-      "Bash(workmux remove * -f *)",
       "Bash(hc server stop:*)",
       "Bash(hc server restart:*)"
     ],
